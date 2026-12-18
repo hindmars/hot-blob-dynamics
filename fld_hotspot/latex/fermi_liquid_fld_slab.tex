@@ -1,0 +1,863 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Flux-Limited Diffusion in a Fermi Liquid:\\ Hot Columns in a Slab}
+\date{}
+
+\graphicspath{{figures/}}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+This note repeats the analysis of \emph{Flux-Limited Diffusion for Energy
+Transport in a Fermi Liquid} (\texttt{fermi\_liquid\_fld.tex}, referred to
+as the 3D note) for a slab of $^3$He whose thickness $d$ is much smaller
+than its lateral extent. We assume that no heat passes through the top and
+bottom faces of the slab and that the hot spot fills the thickness, so
+that it is a column with cylindrical symmetry. Transport is then
+two-dimensional, in the in-plane radius $r$. We pay particular attention to
+the collapse of the normal region, from its maximum radius to the return of
+the superfluid.
+
+The Fermi-liquid input is unchanged: $C_V = C_{Vc}T/T_c$,
+$\kappa = \kappa_c T_c/T$, $q = E/(C_{Vc}T_c)$, $T = T_c\sqrt{2q}$, mean free path
+$\ell = \ell_c/2q$, $D_c = \kappa_c/C_{Vc} = v_F\ell_c/3$, and the
+Levermore--Pomraning limiter $\lambda(R)$ with
+$R = (\ell_c/2)|\nabla q|/q^2$. Units are as in the 3D note: lengths in
+$\ell_c$ and times in $\ell_c^2/D_c$, so that $v_F = 3$.
+
+\section{Equation and energy parameter}
+
+With $\partial_z q = 0$ and zero flux through $z = 0, d$, the FLD equation
+in cylindrical coordinates is
+\begin{equation}
+  \boxed{
+  \frac{\partial q}{\partial t}
+  = \frac{1}{r}\frac{\partial}{\partial r}
+    \!\left(\lambda(R)\,\frac{v_F\ell_c\,r}{2q}\frac{\partial q}{\partial r}\right)
+  }
+  \label{eq:FLD2}
+\end{equation}
+which reduces to $\partial_t q = \tfrac12 D_c\nabla^2_{2}\ln q$ in the
+diffusion limit. The conserved quantity is the energy per unit thickness, and
+the natural dimensionless energy is
+\begin{equation}
+  \Delta Q_2 \equiv \frac{\Delta E}{C_{Vc}T_c\,\ell_c^2\,d}
+  = \Delta Q_0\,\frac{\ell_c}{d},
+  \label{eq:dq2}
+\end{equation}
+where $\Delta E$ is the total excess energy in the column and $\Delta Q_0$ is
+the 3D parameter. At $5.5\,$bar, $\Delta Q_2 = 1$ corresponds to
+$\Delta E = 3.19\,{\rm keV}\times d/\ell_c = 0.49\,{\rm keV}\times d/(1\,\mu{\rm m})$.
+
+The initial condition is the Gaussian of the 3D note,
+$q(r,0) = q_{\rm bg} + (q_{\rm pk}-q_{\rm bg})e^{-r^2/r_0^2}$, now in the
+plane, so that
+\begin{equation}
+  \Delta Q_2 = \frac{\pi}{2}\,\frac{T_{\rm pk}^2 - T_{\rm bg}^2}{T_c^2}
+               \left(\frac{r_0}{\ell_c}\right)^2 .
+\end{equation}
+The numerical method is the same (conservative finite volumes, now on
+annuli, implicit BDF; \texttt{fld\_hotspot.py} with \texttt{DIM = 2}). The
+outer radius of the box is chosen so that the energy, spread over the
+whole disc, would raise $q_{\rm bg}$ by less than $10^{-3}$; in 2D this
+requires $R_{\rm box}\ge[(q_{\rm pk}-q_{\rm bg})/10^{-3}]^{1/2}r_0$, i.e.\
+$223\,r_0$ at $T_{\rm pk} = 10\,T_c$ and $671\,r_0$ at $30\,T_c$. Energy is
+conserved to round-off. Scans: \texttt{fld\_slab\_scan.py}; collapse
+analysis: \texttt{fld\_slab\_collapse.py}; figures:
+\texttt{fld\_slab\_plots.py}. As before $T_{\rm bg} = 0.7\,T_c$ and
+$T_{\rm pk} = 10\,T_c$ unless stated otherwise.
+
+\section{Scaling in two dimensions}
+
+\paragraph{Diffusion limit.} The equation is invariant under $r\to ar$,
+$t\to a^2t$, and at fixed $T_{\rm pk}$, $T_{\rm bg}$ the initial condition
+depends only on $r_0\propto\Delta Q_2^{1/2}$. Hence
+\begin{equation}
+  R_{\max}\propto\Delta Q_2^{1/2}\,\ell_c,
+  \qquad
+  t_{\max},\ t_{\rm life}\propto\Delta Q_2\,\frac{\ell_c^2}{D_c}
+  = \frac{\Delta E}{C_{Vc}T_c\,D_c\,d}.
+  \label{eq:scaling2}
+\end{equation}
+In physical units neither result involves $\ell_c$: $R_{\max}$ depends
+only on $\Delta E/(C_{Vc}T_c d)$, and the times only on that
+combination divided by $D_c$.
+
+\paragraph{Energy flux is scale-free.} The energy flowing per unit time
+and per unit thickness through a circle of radius $r$ is, in the diffusion
+limit,
+\begin{equation}
+  P(r) = 2\pi r\cdot\frac{\kappa_c T_c}{2}\left(-\frac{\partial\ln q}{\partial r}\right)
+       = \pi\,\alpha(r)\,C_{Vc}T_c D_c,
+  \qquad
+  \alpha \equiv -\frac{\partial\ln q}{\partial\ln r}.
+  \label{eq:P}
+\end{equation}
+It depends only on the logarithmic slope of the profile, not on its size or
+amplitude. In 2D, energy per unit thickness divided by $C_{Vc}T_cD_c$ is a
+time, which is why the times in \eqref{eq:scaling2} are linear in
+$\Delta Q_2$. Logarithmic diffusion in two dimensions is the critical case
+$m = m_c = (n-2)/n = 0$ of fast diffusion. On a zero background a finite-energy
+solution loses energy at a rate fixed by its tail, for example
+$q\propto (t_*-t)/(a^2+r^2)^2$ is an exact solution with $\alpha\to 4$ and
+$P = 4\pi C_{Vc}T_cD_c$. Here the edge of the normal region sits on the
+background, where the profile is much flatter ($\alpha\lesssim 0.9$), so the
+rates are smaller (section~\ref{sec:collapse}).
+
+\paragraph{Free streaming.} With no length scale either,
+$R_{\max}\propto\Delta Q_2^{1/2}$ again, but the times become ballistic,
+$t\propto r_0/v_F\propto\Delta Q_2^{1/2}$. The ratio of FLD to diffusive
+lifetimes therefore grows as $\Delta Q_2^{-1/2}$, faster than the
+$\Delta Q_0^{-1/3}$ of 3D.
+
+\paragraph{Energy bound.} Since $T\ge T_{\rm bg}$, a normal disc of radius
+$R$ contains excess energy at least $\pi R^2(q_c-q_{\rm bg})$ per unit
+thickness, so
+\begin{equation}
+  R_{\max}\le R_{\rm bound}
+  = \left[\frac{2\,\Delta Q_2}{\pi(1-T_{\rm bg}^2/T_c^2)}\right]^{1/2}\ell_c
+  \simeq 1.117\,\Delta Q_2^{1/2}\,\ell_c
+  \qquad (T_{\rm bg} = 0.7\,T_c).
+  \label{eq:bound2}
+\end{equation}
+
+\section{Maximum radius and lifetime}
+
+Figure~\ref{fig:scan} shows a scan over $10^{-8}\le\Delta Q_2\le10^4$ at
+$T_{\rm pk} = 10\,T_c$, with FLD and pure diffusion ($\lambda = 1/3$).
+Table~\ref{tab:slab} collects the coefficients for the three peak
+temperatures, with the 3D values for comparison.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_scan_Tp10_Tb0.7_dq1e-08-10000.png}
+\caption{Slab, $T_{\rm pk} = 10\,T_c$, $T_{\rm bg} = 0.7\,T_c$. Left:
+compensated maximum radius $R_{\max}/\Delta Q_2^{1/2}$ for FLD and pure
+diffusion, with the energy bound \eqref{eq:bound2}. Right: time of maximum
+radius and lifetime, with the diffusive ($\propto\Delta Q_2$) and ballistic
+($\propto\Delta Q_2^{1/2}$) slopes.}
+\label{fig:scan}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & $T_{\rm pk} = 3\,T_c$ & $T_{\rm pk} = 10\,T_c$ & $T_{\rm pk} = 30\,T_c$ \\
+\midrule
+$R_{\max}/\Delta Q_2^{1/2}$, diffusion & $0.578\,\ell_c$ ($52\%$) & $0.557\,\ell_c$ ($50\%$) & $0.550\,\ell_c$ ($49\%$) \\
+\quad 3D: $R_{\max}/\Delta Q_0^{1/3}$ & $0.588\,\ell_c$ ($60\%$) & $0.500\,\ell_c$ ($51\%$) & $0.430\,\ell_c$ ($44\%$) \\
+$R_{\max}/\Delta Q_2^{1/2}$, free streaming & $0.747\,\ell_c$ ($67\%$) & $0.781\,\ell_c$ ($70\%$) & $0.788\,\ell_c$ ($71\%$) \\
+largest $R_{\max}^{\rm FLD}/R_{\max}^{\rm diff}$ & $1.29$ & $1.40$ & $1.43$ \\
+\quad 3D & $1.13$ & $1.44$ & $1.74$ \\
+$t_{\max}/\Delta Q_2$, diffusion $[\ell_c^2/D_c]$ & $0.122$ & $0.198$ & $0.230$ \\
+$t_{\rm life}/\Delta Q_2$, diffusion $[\ell_c^2/D_c]$ & $0.297$ & $0.357$ & $0.385$ \\
+$t_{\max}/t_{\rm life}$, diffusion & $0.41$ & $0.55$ & $0.60$ \\
+\quad 3D & $0.13$ & $0.46$ & $0.52$ \\
+$t_{\rm life}^{\rm FLD}/t_{\rm life}^{\rm diff}$ at $\Delta Q_2 = 10^{-8}$ & $4.6\times10^3$ & $6.0\times10^3$ & $640^{*}$ \\
+$1\%$ onset: $\ell_c/R_{\max}^{\rm diff}$ & $2.5$ & $2.9$ & $2.9$ \\
+$5\%$ point: $\ell_c/R_{\max}^{\rm diff}$ & $4.6$ & $4.6$ & $4.4$ \\
+\bottomrule
+\end{tabular}
+\caption{Slab results, $T_{\rm bg} = 0.7\,T_c$. Percentages are relative to
+the energy bound ($1.117\,\ell_c$ in 2D, $0.978\,\ell_c$ in 3D). $^{*}$The $T_{\rm pk} = 30\,T_c$ scan starts at $\Delta Q_2 = 10^{-6}$ (the deepest free-streaming runs are slow); the value given is at $10^{-6}$, where the $T_{\rm pk} = 10\,T_c$ ratio is $600$.}
+\label{tab:slab}
+\end{table}
+
+The pattern is the same as in 3D:
+\begin{itemize}
+  \item \emph{Diffusive regime}, $\Delta Q_2\gtrsim 1$: FLD and pure diffusion
+        agree, $R_{\max} = c\,\Delta Q_2^{1/2}\ell_c$ with $c\simeq0.55$--$0.58$,
+        about half of the energy bound. The coefficient depends much less on
+        $T_{\rm pk}$ than in 3D. Flux limiting reduces $R_{\max}$ very slightly
+        near the onset (by at most $0.2\%$).
+  \item \emph{Crossover}, $10^{-5}\lesssim\Delta Q_2\lesssim 1$: the normal
+        region grows larger and lives longer. The $1\%$ onset is at
+        $\ell_c\approx2.5$--$3\,R_{\max}^{\rm diff}$, somewhat later than the
+        $1.8$--$1.9$ of 3D, and the $5\%$ point is at
+        $\ell_c\approx4.4$--$4.6\,R_{\max}^{\rm diff}$ for all peak temperatures.
+  \item \emph{Free-streaming plateau}, $\Delta Q_2\lesssim10^{-5}$:
+        $R_{\max}\simeq0.75$--$0.79$$\,\Delta Q_2^{1/2}\ell_c$ (about $70\%$
+        of the bound), $t_{\max}\approx t_{\rm life}\propto\Delta Q_2^{1/2}$.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_compare_Tpeak.png}
+\caption{Slab, $T_{\rm pk} = 3$, $10$, $30\,T_c$. Left: compensated
+$R_{\max}$, FLD (points) and diffusion (dashed). Centre: FLD/diffusion
+ratio against $\ell_c/R_{\max}^{\rm diff}$. Right: duration of the collapse,
+$t_{\rm life}-t_{\max}$, divided by $\Delta Q_2$, from the resolved runs of
+section~\ref{sec:collapse} (dashed: pure diffusion).}
+\label{fig:tpeak}
+\end{figure}
+
+\section{Collapse of the normal region}
+\label{sec:collapse}
+
+To resolve the collapse, each case is run a second time with output
+concentrated in $[t_{\max}, t_{\rm life}]$. We use the collapse fraction
+\begin{equation}
+  f = \frac{t - t_{\max}}{t_{\rm life} - t_{\max}}\in[0,1]
+\end{equation}
+and record, besides $R_{\rm n}(t)$, the excess energy (per unit thickness)
+inside the normal region,
+$Q_N(t) = \int_0^{R_{\rm n}}(q-q_{\rm bg})\,2\pi r\,dr$, and the flux $P$
+through its edge. Figure~\ref{fig:profiles} shows the temperature profiles,
+and figure~\ref{fig:shape} the evolution of $R_{\rm n}$, $Q_N$ and the
+area.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_collapse_profiles_Tp10_Tb0.7.png}
+\caption{Temperature profiles during the collapse, at $T_{\rm pk} = 10\,T_c$.
+Left: diffusive ($\Delta Q_2 = 100$, $R_{\max} = 5.6\,\ell_c$). Right: free
+streaming ($\Delta Q_2 = 10^{-4}$, $R_{\max} = 0.0077\,\ell_c$). Dotted: the
+initial profile.}
+\label{fig:profiles}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_collapse_shape_Tp10_Tb0.7.png}
+\caption{Collapse at $T_{\rm pk} = 10\,T_c$ (FLD) for
+$10^{-4}\le\Delta Q_2\le 100$. Left: $R_{\rm n}/R_{\max}$, with
+$\sqrt{1-f^2}$ (dashed) and the 3D diffusive collapse (dotted). Centre:
+excess energy inside the normal region. Right: area of the normal region.}
+\label{fig:shape}
+\end{figure}
+
+\subsection{Diffusive regime}
+
+For $\Delta Q_2\gtrsim1$ the collapse has a universal shape.
+\begin{enumerate}
+  \item \emph{Shape.} The core temperature falls steadily while the profile
+        stays smooth and bell-shaped (figure~\ref{fig:profiles}, left); the
+        $T = T_c$ contour shrinks to a point at the centre. To within
+        $0.7\%$ of $R_{\max}$ at $T_{\rm pk} = 10\,T_c$ (pure diffusion;
+        $1.6\%$ at $3\,T_c$, and $2\%$ with FLD at $\Delta Q_2 = 1$),
+        \begin{equation}
+          R_{\rm n}^2(t) \simeq R_{\max}^2\,(1-f^2),
+          \label{eq:circle}
+        \end{equation}
+        i.e.\ the edge traces a quarter-ellipse in the $(t,R)$ plane. This
+        holds for $T_{\rm pk} = 3$, $10$ and $30\,T_c$
+        ($R/R_{\max} = 0.87$--$0.88$ at $f = 0.5$, compared with $0.866$, and
+        $0.44$--$0.45$ at $f = 0.9$, compared with $0.436$). Near the end the
+        area vanishes linearly, $\pi R_{\rm n}^2\simeq2\pi R_{\max}^2(1-f)$,
+        as expected for a smooth maximum cooling through $T_c$. The 3D
+        collapse is different (figure~\ref{fig:shape}, dotted): the sphere
+        holds its size for longer and then shrinks more abruptly.
+  \item \emph{Energy.} At $t_{\max}$ the normal region holds
+        $Q_N\simeq0.46\,\Delta Q_2$ ($0.52$ at $T_{\rm pk} = 3\,T_c$). This
+        energy then falls almost \emph{linearly} in time, at a rate
+        \begin{equation}
+          -\frac{dQ_N}{dt}\simeq 2.9\,C_{Vc}T_cD_c
+          \quad\text{per unit thickness},
+          \label{eq:rate}
+        \end{equation}
+        independent of $\Delta Q_2$ and nearly independent of $T_{\rm pk}$
+        ($2.98$, $2.92$, $2.90$ for $T_{\rm pk} = 3$, $10$, $30\,T_c$). This is
+        the 2D property \eqref{eq:P}: the flux through the edge depends only on
+        the logarithmic slope there, which is $\alpha\simeq0.8$--$0.9$ at
+        $t_{\max}$ ($P\simeq2.6$) and decreases to zero as the profile
+        flattens. The remainder of the loss of $Q_N$ comes from the edge
+        moving inwards, which leaves gas at $T\approx T_c$ outside the
+        region:
+        $dQ_N/dt = -P + 2\pi R_{\rm n}\dot R_{\rm n}(q_c-q_{\rm bg})$.
+  \item \emph{Duration.} The collapse takes
+        $t_{\rm life}-t_{\max}\simeq0.15$--$0.18\,\Delta Q_2\,\ell_c^2/D_c$,
+        about $45\%$ of the lifetime at $T_{\rm pk} = 10\,T_c$
+        ($59\%$ at $3\,T_c$, $40\%$ at $30\,T_c$), consistent with $0.46\,\Delta Q_2/2.9$.
+\end{enumerate}
+
+\subsection{Crossover and free streaming}
+
+As $\Delta Q_2$ decreases the collapse changes character
+(figure~\ref{fig:shape}).
+\begin{itemize}
+  \item The edge holds its position for longer and then falls more steeply:
+        at $f = 0.5$, $R/R_{\max}$ rises from $0.88$ ($\Delta Q_2 = 1$) to
+        $0.95$ ($\Delta Q_2 = 10^{-4}$).
+  \item $Q_N$ no longer decreases linearly; it stays near its initial value
+        and then drops. The mean loss rate falls from $2.9$ to about $1.0$
+        $C_{Vc}T_cD_c$ at $\Delta Q_2 = 10^{-4}$.
+  \item The profile becomes a flat plateau at $T$ just above $T_c$, bounded
+        by a steep front at $R_{\max}$ (figure~\ref{fig:profiles}, right).
+        The front stalls when the plateau reaches $T_c$, and the plateau then
+        cools through $T_c$ almost uniformly, so that the whole region
+        returns to the superfluid nearly at once.
+  \item The collapse remains $\propto\Delta Q_2$,
+        $t_{\rm life}-t_{\max}\simeq0.5\,\Delta Q_2$ at $\Delta Q_2 = 10^{-4}$
+        (figure~\ref{fig:tpeak}, right), while the lifetime is ballistic,
+        $\propto\Delta Q_2^{1/2}$. The collapse is therefore a shrinking
+        fraction of the lifetime: $14\%$ at $\Delta Q_2 = 10^{-2}$, $2.4\%$
+        at $10^{-4}$, and about $0.3\%$ at $10^{-6}$. Below
+        $\Delta Q_2\sim10^{-5}$ the stalled edge stays within $0.1\%$ of
+        $R_{\max}$ for a while and $t_{\max}$ is no longer sharply defined.
+\end{itemize}
+
+The flat plateau deserves caution. FLD gives zero flux for zero gradient,
+whatever the mean free path, whereas a uniform hot region with
+$\ell\gg R$ would empty ballistically in a time $\sim R/v_F$. The
+late stage in the free-streaming regime, here and in 3D, should be checked
+against a kinetic (Boltzmann) calculation before it is used
+quantitatively. In the diffusive regime this issue does not arise.
+
+\section{Physical scales and validity}
+
+\paragraph{Diffusive formulas.} At $5.5\,$bar,
+$C_{Vc}T_c = 1.87\,{\rm J\,m^{-3}}$ and
+$C_{Vc}T_cD_c = 2.04\times10^{-4}\,{\rm W\,m^{-1}}$, so for
+$T_{\rm pk} = 10\,T_c$
+\begin{align}
+  R_{\max} &\simeq 0.557\left(\frac{\Delta E}{C_{Vc}T_c\,d}\right)^{1/2}
+  = 5.2\,\mu{\rm m}\,\left(\frac{\Delta E}{1\,{\rm keV}}\cdot
+    \frac{1\,\mu{\rm m}}{d}\right)^{1/2},\\
+  t_{\rm life} &\simeq 0.357\,\frac{\Delta E}{C_{Vc}T_cD_c\,d}
+  = 0.28\,\mu{\rm s}\,\frac{\Delta E}{1\,{\rm keV}}\cdot
+    \frac{1\,\mu{\rm m}}{d},
+\end{align}
+with $t_{\max}\simeq0.55\,t_{\rm life}$. During the collapse the normal
+region gives up energy at the nearly constant power
+$2.9\,C_{Vc}T_cD_c\,d\approx0.6\,{\rm nW}\times d/(1\,\mu{\rm m})$, i.e.\
+about $3.7\,$keV per $\mu$s per $\mu$m of thickness.
+
+\paragraph{Validity of the column picture.}
+\begin{enumerate}
+  \item \emph{Column filling the slab.} The deposit must first spread across
+        the thickness, in a time $\sim d^2/D$, and the normal region must be
+        much wider than the slab, $R_{\max}\gg d$. With the formula above
+        this requires
+        \begin{equation}
+          \Delta E\gg 0.038\,{\rm keV}\,\left(\frac{d}{1\,\mu{\rm m}}\right)^3,
+        \end{equation}
+        e.g.\ $\Delta E\gg40\,$eV for $d = 1\,\mu$m, $\gg40\,$keV for
+        $d = 10\,\mu$m, and $\gg40\,$MeV for $d = 100\,\mu$m.
+        For smaller deposits the hot spot is three-dimensional and the 3D
+        note applies.
+  \item \emph{Wall scattering.} Flux limiting matters only when
+        $R_{\max}\lesssim\ell_c/3$ (the $1\%$ onset). Together with
+        $R_{\max}\gg d$ this requires $d\ll\ell_c$, so the slab is thinner
+        than the bulk mean free path near $T_c$, and quasiparticles hit the
+        walls more often than they collide with each other. For diffuse
+        walls the effective mean free path is then limited to $\sim d$ and
+        the bulk FLD crossover of section~4 does not apply as computed; it
+        describes specular walls. In slabs with $d\gtrsim\ell_c$
+        ($6.5\,\mu$m at $5.5\,$bar), where the column picture holds, the
+        normal region is diffusive and the results of the diffusive regime
+        apply directly.
+  \item \emph{Insulating walls.} We have assumed no heat flow into the walls.
+        Kapitza conductance to the walls would add a sink
+        $\propto(T-T_{\rm wall})/d$ and shorten the lifetime.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $\Delta E$ & $\Delta Q_2$ & $R_{\max}$ & $t_{\rm life}$ \\
+\midrule
+$1\,\mu$m   & $1\,$keV   & $2.0$  & $5.2\,\mu$m  & $0.32\,\mu$s \\
+$1\,\mu$m   & $100\,$keV & $203$  & $52\,\mu$m   & $28\,\mu$s \\
+$10\,\mu$m  & $100\,$keV & $20$   & $16\,\mu$m   & $2.9\,\mu$s \\
+$10\,\mu$m  & $10\,$MeV  & $2030$ & $163\,\mu$m  & $280\,\mu$s \\
+$100\,\mu$m & $10\,$MeV  & $203$  & $52\,\mu$m   & $28\,\mu$s \\
+\bottomrule
+\end{tabular}
+\caption{Examples at $5.5\,$bar, $T_{\rm pk} = 10\,T_c$,
+$T_{\rm bg} = 0.7\,T_c$ (all in the diffusive regime, where FLD and pure
+diffusion agree). The last row has $R_{\max}\approx d/2$ and lies outside
+the column regime; it is included to show the scaling.}
+\label{tab:phys}
+\end{table}
+
+\section{A $6.8\,\mu$m slab: dependence on the background temperature}
+\label{sec:d68}
+
+We now fix the thickness at $d = 6.8\,\mu{\rm m} = 1.05\,\ell_c$ and compare
+background temperatures $T_{\rm bg} = 0.7$, $0.8$ and $0.9\,T_c$, at
+$T_{\rm pk} = 10\,T_c$ (scans \texttt{fld\_slab\_scan.py --tbg},
+collapse runs \texttt{fld\_slab\_collapse.py --tbg}, physical units and
+figures \texttt{fld\_slab\_d68.py}). For this thickness
+\begin{equation}
+  \Delta Q_2 = 1 \;\leftrightarrow\; \Delta E = 3.34\,{\rm keV},
+  \qquad
+  \ell_c^2/D_c = 0.386\,\mu{\rm s}.
+\end{equation}
+Since the warming of the background matters relative to the gap
+$q_c - q_{\rm bg}$, which shrinks from $0.255$ at $T_{\rm bg} = 0.7\,T_c$ to
+$0.095$ at $0.9\,T_c$, the box is now chosen so that the background warms by
+less than $0.4\%$ of that gap.
+
+\paragraph{Range of validity.} The column picture needs
+$R_{\max}\gg d$. Taking $R_{\max}\ge 3d = 20\,\mu$m as a working criterion,
+this means $\Delta E\gtrsim 100$, $65$ and $30\,$keV for
+$T_{\rm bg} = 0.7$, $0.8$ and $0.9\,T_c$; at $\Delta E\approx 10\,$keV the
+normal region is only about as wide as the slab is thick
+(table~\ref{tab:d68}). Throughout this range ($\Delta Q_2\gtrsim3$) the hot
+spot is diffusive in the sense that FLD and pure diffusion agree to better
+than $0.5\%$ in $R_{\max}$. Flux limiting still lengthens the times at the
+low end: at $\Delta E = 10\,$keV $t_{\rm life}$ is longer by $9$, $5$ and
+$2\%$ and $t_{\max}$ by $15$, $10$ and $5\%$ (for $T_{\rm bg} = 0.7$, $0.8$,
+$0.9\,T_c$); at $100\,$keV the differences are below $2\%$. The formulas in
+table~\ref{tab:d68coef} are the large-$\Delta E$ (pure diffusion) limits;
+table~\ref{tab:d68} gives the FLD values. The free-streaming regime would
+require $\Delta E\lesssim 1\,$keV, where the hot spot is not a column.
+
+\subsection{Maximum radius and lifetime}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & $T_{\rm bg} = 0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$ \\
+\midrule
+$R_{\max}/\Delta Q_2^{1/2}$ $[\ell_c]$ & $0.557$ & $0.709$ & $1.041$ \\
+energy bound $[\ell_c]$ & $1.117$ & $1.330$ & $1.831$ \\
+fraction of bound & $50\%$ & $53\%$ & $57\%$ \\
+$t_{\max}/\Delta Q_2$ $[\ell_c^2/D_c]$ & $0.198$ & $0.262$ & $0.435$ \\
+$t_{\rm life}/\Delta Q_2$ $[\ell_c^2/D_c]$ & $0.359$ & $0.505$ & $0.928$ \\
+$(t_{\rm life}-t_{\max})/t_{\rm life}$ & $0.44$ & $0.48$ & $0.53$ \\
+$Q_N(t_{\max})/\Delta Q_2$ & $0.46$ & $0.51$ & $0.56$ \\
+$-dQ_N/dt$ during collapse $[C_{Vc}T_cD_c]$ & $2.92$ & $2.11$ & $1.15$ \\
+\midrule
+\multicolumn{4}{l}{$d = 6.8\,\mu$m, $5.5\,$bar:} \\
+$R_{\max}$ $[\mu{\rm m}]$ & $1.98\sqrt{\Delta E/{\rm keV}}$ & $2.52\sqrt{\Delta E/{\rm keV}}$ & $3.70\sqrt{\Delta E/{\rm keV}}$ \\
+$t_{\rm life}$ $[\mu{\rm s}]$ & $0.0415\,\Delta E/{\rm keV}$ & $0.0584\,\Delta E/{\rm keV}$ & $0.107\,\Delta E/{\rm keV}$ \\
+$t_{\rm life}-t_{\max}$ $[\mu{\rm s}]$ & $0.0185\,\Delta E/{\rm keV}$ & $0.0280\,\Delta E/{\rm keV}$ & $0.0569\,\Delta E/{\rm keV}$ \\
+collapse power $[{\rm keV}/\mu{\rm s}]$ & $25$ & $18$ & $10$ \\
+\bottomrule
+\end{tabular}
+\caption{Diffusive-regime results for $T_{\rm pk} = 10\,T_c$ at three
+background temperatures (large-$\Delta E$ limit; at $10\,$keV flux limiting
+makes the times up to $15\%$ longer, see text). The upper block is independent of $d$; the lower
+block is for $d = 6.8\,\mu$m at $5.5\,$bar. The collapse power is the rate
+at which the normal region loses its excess energy,
+$2.9$, $2.1$ and $1.15\times C_{Vc}T_cD_c\,d$ with
+$C_{Vc}T_cD_c\,d = 8.65\,{\rm keV}/\mu{\rm s}$.}
+\label{tab:d68coef}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{r|ccc|ccc|ccc}
+\toprule
+ & \multicolumn{3}{c|}{$R_{\max}$ [$\mu$m]} & \multicolumn{3}{c|}{$t_{\max}$ [$\mu$s]}
+ & \multicolumn{3}{c}{$t_{\rm life}$ [$\mu$s]} \\
+$\Delta E$ & $0.7$ & $0.8$ & $0.9$ & $0.7$ & $0.8$ & $0.9$ & $0.7$ & $0.8$ & $0.9$ \\
+\midrule
+$10\,$keV  & $6.2$ & $7.9$ & $11.7$ & $0.26$ & $0.33$ & $0.53$ & $0.45$ & $0.61$ & $1.09$ \\
+$30\,$keV  & $10.8$ & $13.8$ & $20.2$ & $0.73$ & $0.94$ & $1.53$ & $1.28$ & $1.78$ & $3.24$ \\
+$100\,$keV & $19.8$ & $25.1$ & $37.0$ & $2.33$ & $3.07$ & $5.06$ & $4.18$ & $5.87$ & $10.8$ \\
+$300\,$keV & $34.3$ & $43.6$ & $64.0$ & $6.9$ & $9.2$ & $15.1$ & $12.4$ & $17.5$ & $32.2$ \\
+$1\,$MeV   & $62.6$ & $79.5$ & $117$ & $22.9$ & $30.3$ & $50.3$ & $41.5$ & $58.4$ & $107$ \\
+$3\,$MeV   & $108$ & $138$ & $202$ & $69$ & $91$ & $151$ & $124$ & $175$ & $322$ \\
+$10\,$MeV  & $198$ & $252$ & $370$ & $229$ & $303$ & $503$ & $415$ & $584$ & $1072$ \\
+\bottomrule
+\end{tabular}
+\caption{Normal region in a $d = 6.8\,\mu$m slab at $5.5\,$bar,
+$T_{\rm pk} = 10\,T_c$, for $T_{\rm bg} = 0.7$, $0.8$, $0.9\,T_c$ (FLD;
+full table in \texttt{fld\_slab\_d68.txt}). The rows with
+$R_{\max}\lesssim 3d = 20\,\mu$m are at or beyond the edge of the column
+picture.}
+\label{tab:d68}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_d68_rmax.png}
+\caption{$d = 6.8\,\mu$m, $T_{\rm pk} = 10\,T_c$. Left: maximum radius of the
+normal region against deposited energy for the three background
+temperatures (FLD solid, pure diffusion dashed, energy bound dotted); the
+horizontal line is $R_{\max} = d$. Right: $t_{\max}$ and $t_{\rm life}$.}
+\label{fig:d68rmax}
+\end{figure}
+
+A warmer background makes the normal region both larger and longer-lived
+(tables~\ref{tab:d68coef}, \ref{tab:d68}, figure~\ref{fig:d68rmax}). Going from
+$0.7$ to $0.9\,T_c$, $R_{\max}$ grows by a factor $1.87$ and $t_{\rm life}$ by
+$2.6$ at fixed $\Delta E$. Most of this is the smaller gap
+$q_c-q_{\rm bg}\propto 1-T_{\rm bg}^2/T_c^2$: less energy is needed to hold
+a given area above $T_c$, so the energy bound grows as
+$(1-T_{\rm bg}^2/T_c^2)^{-1/2}$. The diffusive radius grows slightly faster
+than the bound, from $50\%$ to $57\%$ of it, because the profile near
+$T_c$ is flatter when the background is close to $T_c$.
+
+\subsection{Collapse}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_d68_Rt.png}
+\caption{Radius of the normal region against time in a $6.8\,\mu$m slab,
+for $\Delta E = 10\,$keV, $100\,$keV and $1\,$MeV and the three background
+temperatures. Dots mark the maximum; the dotted line is $R = d$.}
+\label{fig:d68Rt}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_d68_profiles.png}
+\caption{Temperature profiles from the maximum radius ($f = 0$) to the
+return of the superfluid ($f\to1$), $\Delta E = 100\,$keV,
+$d = 6.8\,\mu$m.}
+\label{fig:d68prof}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{fld_slab_d68_collapse.png}
+\caption{Collapse shape $R_{\rm n}/R_{\max}$ against
+$f = (t-t_{\max})/(t_{\rm life}-t_{\max})$ for the three background
+temperatures ($\Delta E = 100\,$keV), with $\sqrt{1-f^2}$.}
+\label{fig:d68shape}
+\end{figure}
+
+Figures~\ref{fig:d68Rt}--\ref{fig:d68shape} show the evolution from the
+maximum radius to the return of the superfluid.
+\begin{itemize}
+  \item \emph{Shape.} The law $R_{\rm n}^2\simeq R_{\max}^2(1-f^2)$
+        holds for all three background temperatures, slightly less well at
+        $0.9\,T_c$: $R/R_{\max}$ at $f = 0.5$ is $0.872$, $0.862$ and
+        $0.851$ (law: $0.866$), and at $f = 0.9$ it is $0.440$, $0.429$ and
+        $0.418$ (law: $0.436$). These values are the same for all
+        $\Delta Q_2\ge3$, as diffusive scaling requires.
+  \item \emph{Temperatures.} The region is never very hot at its maximum:
+        the central temperature at $t_{\max}$ is $1.58$, $1.37$ and
+        $1.18\,T_c$ for $T_{\rm bg} = 0.7$, $0.8$ and $0.9\,T_c$, and it falls
+        smoothly to $T_c$ while the edge moves in. Near $0.9\,T_c$ the whole
+        profile lies within $20\%$ of $T_c$, so the return to the
+        superfluid is gradual over a wide area.
+  \item \emph{Energy loss.} The excess energy inside the normal region again
+        falls almost linearly, at a rate that is independent of $\Delta E$
+        but now depends on the background:
+        $-dQ_N/dt = 2.92$, $2.11$ and $1.15\,C_{Vc}T_cD_c$ per unit
+        thickness, i.e.\ $25$, $18$ and $10\,$keV$/\mu$s in the
+        $6.8\,\mu$m slab. To within $\pm3\%$ this is
+        \begin{equation}
+          -\frac{dQ_N}{dt}\simeq 12\,(q_c-q_{\rm bg})\,C_{Vc}T_cD_c
+          = 6\left(1-\frac{T_{\rm bg}^2}{T_c^2}\right)C_{Vc}T_cD_c ,
+        \end{equation}
+        proportional to the gap between the background and $T_c$. A warmer
+        background therefore drains the normal region more slowly, and since
+        the region also holds slightly more of the energy at $t_{\max}$
+        ($46$--$56\%$), the collapse is longer:
+        $t_{\rm life}-t_{\max} = 0.0185$, $0.0280$ and
+        $0.0569\,\mu{\rm s}\times\Delta E/{\rm keV}$, i.e.\ $44$, $48$ and
+        $53\%$ of the lifetime.
+\end{itemize}
+
+\subsection{Scattering off the slab walls}
+\label{sec:walls}
+
+The results so far use the bulk mean free path $\ell = \ell_c T_c^2/T^2$. In a
+slab a quasiparticle cannot travel much further than $d$ before hitting a
+wall, so the walls cap the mean free path. With $d = 1.05\,\ell_c$ this cap
+matters: the bulk value is $\ell\approx d$ at the edge of the normal region
+($T\approx T_c$) and $1.2$--$2\,d$ in the background, although in the hot
+core ($T\gtrsim1.2\,T_c$, $\ell\lesssim0.7\,\ell_c$) it is less important. We
+add the wall and bulk scattering rates,
+\begin{equation}
+  \frac{1}{\ell_{\rm eff}} = \frac{1}{\ell} + \frac{1}{a\,d},
+  \qquad
+  \ell_{\rm eff}\le a\,d,
+  \label{eq:leff}
+\end{equation}
+and use $\ell_{\rm eff}$ both in the conductivity
+$\kappa = C_Vv_F\ell_{\rm eff}/3$ and in the flux limiter,
+$R = \ell_{\rm eff}|\nabla E|/E$. We take $a = 1$ (diffusely scattering
+walls) and $a = 2$ (partly specular walls) (\texttt{fld\_hotspot.WALL}
+$= ad/\ell_c$; \texttt{--wall} in the scan and collapse scripts;
+\texttt{fld\_slab\_d68.py --a}, \texttt{--compare}).
+
+Since $\ell_{\rm eff}$ depends only on the local temperature (for fixed
+$d$), the diffusion equation still has no length scale. The results
+therefore still scale as $R_{\max}\propto\Delta E^{1/2}$ and
+$t\propto\Delta E$, with new coefficients
+(table~\ref{tab:walls}); flux limiting is even less important than without
+walls (at $10\,$keV it changes $R_{\max}$ by $<0.2\%$ and $t_{\rm life}$ by
+$\le5\%$).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llccc}
+\toprule
+ & walls & $T_{\rm bg} = 0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$ \\
+\midrule
+$R_{\max}$ $[\mu{\rm m}\times\sqrt{\Delta E/{\rm keV}}]$
+  & none  & $1.98$ & $2.52$ & $3.70$ \\
+  & $a=2$ & $2.13$ ($+8\%$) & $2.63$ ($+5\%$) & $3.78$ ($+2\%$) \\
+  & $a=1$ & $2.20$ ($+11\%$) & $2.69$ ($+7\%$) & $3.82$ ($+3\%$) \\
+\midrule
+$t_{\max}$ $[\mu{\rm s}\times\Delta E/{\rm keV}]$
+  & none  & $0.0229$ & $0.0303$ & $0.0503$ \\
+  & $a=2$ & $0.0306$ & $0.0403$ & $0.0685$ \\
+  & $a=1$ & $0.0375$ & $0.0500$ & $0.0861$ \\
+\midrule
+$t_{\rm life}$ $[\mu{\rm s}\times\Delta E/{\rm keV}]$
+  & none  & $0.0415$ & $0.0584$ & $0.107$ \\
+  & $a=2$ & $0.0600$ ($\times1.45$) & $0.0841$ ($\times1.44$) & $0.155$ ($\times1.44$) \\
+  & $a=1$ & $0.0780$ ($\times1.88$) & $0.109$ ($\times1.87$) & $0.202$ ($\times1.88$) \\
+\midrule
+$t_{\rm life}-t_{\max}$ $[\mu{\rm s}\times\Delta E/{\rm keV}]$
+  & none  & $0.0185$ & $0.0280$ & $0.0569$ \\
+  & $a=2$ & $0.0294$ & $0.0438$ & $0.0861$ \\
+  & $a=1$ & $0.0405$ & $0.0591$ & $0.116$ \\
+\midrule
+collapse power $[{\rm keV}/\mu{\rm s}]$
+  & none  & $25$ & $18$ & $10$ \\
+  & $a=2$ & $18$ & $13$ & $6.8$ \\
+  & $a=1$ & $13$ & $9.6$ & $5.2$ \\
+\bottomrule
+\end{tabular}
+\caption{Effect of wall scattering \eqref{eq:leff} in the
+$d = 6.8\,\mu$m slab ($5.5\,$bar, $T_{\rm pk} = 10\,T_c$, large-$\Delta E$
+coefficients). At $\Delta E = 100\,$keV, for example, $R_{\max} = 22.0$,
+$26.9$, $38.2\,\mu$m and $t_{\rm life} = 7.8$, $10.9$, $20.2\,\mu$s for
+$a = 1$. Full tables: \texttt{fld\_slab\_d68\_a1.txt},
+\texttt{fld\_slab\_d68\_a2.txt}, \texttt{fld\_slab\_d68\_walls.txt}.}
+\label{tab:walls}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_d68_walls_Rt.png}
+\caption{Radius of the normal region against time for
+$\Delta E = 100\,$keV in the $6.8\,\mu$m slab, without walls and with wall
+scattering $a = 1$, $2$.}
+\label{fig:wallsRt}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fld_slab_d68_walls_rmax.png}
+\caption{$R_{\max}$ (left) and $t_{\rm life}$ (right) against $\Delta E$
+in the $6.8\,\mu$m slab, without walls and with $a = 1$, $2$.}
+\label{fig:wallsrmax}
+\end{figure}
+
+\paragraph{Effects of the walls.}
+\begin{itemize}
+  \item \emph{Everything is slower.} Lifetimes grow by a factor $1.88$ for
+        $a = 1$ and $1.44$ for $a = 2$, almost independently of $T_{\rm bg}$.
+        These factors are close to the reduction of the mean free path at
+        $T_c$, $\ell/\ell_{\rm eff} = 1+\ell_c/(ad) = 1.95$ and $1.48$: the
+        time scale is set by the conductivity at the edge of the normal
+        region, where $T\approx T_c$.
+  \item \emph{The normal region is somewhat larger}, by $11$, $7$ and $3\%$
+        for $a = 1$ (8, 5, 2\% for $a = 2$). The walls cut the conductivity
+        most where the bulk mean free path is longest, i.e.\ in the cold
+        background, so heat leaves the region of $T\approx T_c$ less
+        efficiently and more of the energy holds a wider area above $T_c$.
+        The effect is largest for the coldest background.
+  \item \emph{Collapse.} The shape is almost unchanged:
+        $R/R_{\max} = 0.856$, $0.851$, $0.846$ at $f = 0.5$ for $a = 1$,
+        compared with $0.866$ for $R^2 = R_{\max}^2(1-f^2)$ (and $0.42$ vs
+        $0.436$ at $f = 0.9$). The normal region still loses energy at a
+        nearly constant rate, slower than without walls by the same factor
+        as the edge conductivity: to within $3\%$,
+        \begin{equation}
+          -\frac{dQ_N}{dt}\simeq\frac{12\,(q_c-q_{\rm bg})}{1+\ell_c/(ad)}\,C_{Vc}T_cD_c ,
+        \end{equation}
+        i.e.\ $13$, $9.6$ and $5.2\,$keV$/\mu$s for $a = 1$. It holds a
+        slightly larger fraction of the energy at $t_{\max}$
+        ($54$--$60\%$), and the collapse occupies $52$, $54$ and $57\%$ of
+        the lifetime ($a = 1$).
+  \item \emph{Validity.} With walls, $R_{\max}\ge3d$ requires
+        $\Delta E\gtrsim 83$, $55$ and $27\,$keV ($a = 1$) for
+        $T_{\rm bg} = 0.7$, $0.8$, $0.9\,T_c$.
+\end{itemize}
+
+The form \eqref{eq:leff} is the simplest interpolation. A kinetic
+treatment of a slab (Fuchs--Sondheimer type) gives an in-plane conductivity
+that depends on the specularity of the walls and, for $\ell\gg d$,
+grows logarithmically with $\ell/d$, so $a$ should be regarded as an
+effective parameter; the spread between $a = 1$ and $a = 2$ indicates the
+uncertainty.
+
+\paragraph{Caveats specific to this slab.}
+\begin{enumerate}
+  \item \emph{Wall scattering} is treated in section~\ref{sec:walls} with the
+        interpolation \eqref{eq:leff}; it is the largest correction for this
+        slab, lengthening all times by a factor $1.4$--$1.9$.
+  \item \emph{Superfluid background.} As in the rest of these notes the
+        background is described by the Fermi-liquid forms
+        $C_V\propto T$, $\kappa\propto1/T$ evaluated at $T_{\rm bg}$, although
+        it is superfluid. The superfluid heat capacity and conductivity
+        differ from these, increasingly so at lower $T_{\rm bg}$, and this
+        affects how quickly heat is carried away from the edge of the
+        normal region. The comparison between background temperatures should
+        be read with this in mind.
+\end{enumerate}
+
+\section{Energies from 10\,eV to 10\,keV in the $6.8\,\mu$m slab}
+\label{sec:lowE}
+
+For deposits of $10\,$eV--$10\,$keV ($\Delta Q_2 = 0.003$--$3$) the normal
+region stays smaller than, or comparable with, the slab thickness, so the
+column picture of the previous sections is not automatically the right one.
+Two limiting geometries are therefore compared, both with the wall-limited
+mean free path \eqref{eq:leff}:
+\begin{itemize}
+  \item \emph{column}: the energy is spread uniformly across the thickness
+        (e.g.\ a track crossing the slab), cylindrical spreading, energy
+        parameter $\Delta Q_2$;
+  \item \emph{sphere}: a point-like deposit well inside the slab, spherical
+        spreading, $\Delta Q_0 = \Delta E/(C_{Vc}T_c\ell_c^3)$
+        ($\Delta Q_0 = 1\leftrightarrow3.19\,$keV), which is self-consistent
+        while $R_{\max}<d/2 = 3.4\,\mu$m.
+\end{itemize}
+A point deposit evolves as the sphere until the normal region reaches the
+faces, and towards the column afterwards; the true $R_{\max}$ lies between
+the two. Scans use 13 energies per case, $T_{\rm pk} = 10\,T_c$, FLD and
+pure diffusion (\texttt{fld\_slab\_scan.py}, \texttt{fld\_rmax\_scan.py
+--wall}, \texttt{fld\_d68\_lowE.py}; table in \texttt{fld\_d68\_lowE.txt}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll ccc ccc}
+\hline
+ & & \multicolumn{3}{c}{$R_{\max}$ [$\mu$m]} & \multicolumn{3}{c}{$t_{\rm life}$ [ns]}\\
+geometry & $\Delta E$ & $0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$ & $0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$\\
+\hline
+column & 10 eV  & 0.25 & 0.25 & 0.31 & 4.9 & 4.9 & 5.2\\
+       & 100 eV & 0.71 & 0.80 & 1.16 & 17.7 & 19.3 & 26.9\\
+       & 1 keV  & 2.19 & 2.67 & 3.80 & 95 & 123 & 213\\
+       & 10 keV & 6.96 & 8.51 & 12.1 & 801 & 1109 & 2028\\
+\hline
+sphere & 10 eV  & 0.60 & 0.61 & 0.73 & 11.3 & 11.5 & 12.6\\
+       & 100 eV & 1.20 & 1.32 & 1.71 & 30.2 & 32.7 & 41.2\\
+       & 1 keV  & 2.53 & 2.92 & 3.79 & 100 & 117 & 161\\
+       & 10 keV & 5.46 & 6.35 & 8.24 & 404 & 494 & 716\\
+\hline
+\end{tabular}
+\caption{Maximum radius and lifetime of the normal region for
+$10\,$eV--$10\,$keV in the $6.8\,\mu$m slab, walls $a = 1$, FLD,
+$T_{\rm pk} = 10\,T_c$. The sphere values are only self-consistent for
+$R_{\max}<3.4\,\mu$m.}
+\label{tab:lowE}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_lowE_rmax.png}
+\caption{$R_{\max}$ against $\Delta E$ for $10\,$eV--$10\,$keV, column
+(solid) and sphere (dashed), without walls and with $a = 1$, $2$.}
+\label{fig:lowErmax}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_lowE_times.png}
+\caption{$t_{\rm life}$ and $t_{\max}$ against $\Delta E$, as in
+figure~\ref{fig:lowErmax}.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_lowE_Rt.png}
+\caption{$R_{\rm n}(t)$ at $0.1$, $1$ and $10\,$keV, walls $a = 1$,
+column (solid) and sphere (dashed). Dotted: $d/2$.}
+\label{fig:lowERt}
+\end{figure}
+
+\paragraph{Results.}
+\begin{itemize}
+  \item \emph{Which geometry.} For a point deposit the sphere reaches
+        $d/2$ at $\Delta E\approx2.4$, $1.6$ and $0.7\,$keV
+        ($T_{\rm bg} = 0.7$, $0.8$, $0.9\,T_c$); below this the normal
+        region is a ball inside the slab and the column results do not
+        apply. The column reaches $R_{\max} = d$ only at $\approx10$, $6$ and
+        $3\,$keV, so $R_{\max}\gg d$ is never reached in this range. At
+        $10\,$eV the sphere is $2.4$ times wider than the column and
+        lives $2.3$ times longer; the two are within $15\%$ at $1\,$keV and cross
+        at $1$--$2\,$keV.
+  \item \emph{Transport is flux-limited.} The pure-diffusion lifetime is
+        too short by a factor $1.05$--$1.2$ at $1\,$keV and $2.6$--$6$ at $10\,$eV
+        (column, $a = 1$). At $10\,$eV the lifetimes, $5\,$ns (column) and
+        $11$--$13\,$ns (sphere), are a few times $R_{\max}/v_F$: the
+        quasiparticles stream out ballistically. Correspondingly
+        $R_{\max}$ grows more slowly with energy than in the diffusive
+        regime and times scale roughly as $R_{\max}$ rather than
+        $R_{\max}^2$.
+  \item \emph{Walls matter only at the upper end.} Since $\ell_{\rm eff}$
+        and the bulk $\ell$ both exceed $R_{\max}$ at the lower energies,
+        the wall-limited mean free path changes $t_{\rm life}$ by $3\%$ at
+        $10\,$eV, $10\%$ at $100\,$eV, $45\%$ at $1\,$keV and $80\%$ at
+        $10\,$keV ($T_{\rm bg}=0.7\,T_c$, $a = 1$).
+  \item \emph{Background temperature.} At $10\,$eV the region barely
+        depends on $T_{\rm bg}$ (it is set by free streaming); by $10\,$keV
+        raising $T_{\rm bg}$ from $0.7$ to $0.9\,T_c$ increases $R_{\max}$
+        by $1.7$ and $t_{\rm life}$ by $2.5$ (column).
+  \item \emph{Collapse.} The shape $R\simeq R_{\max}\sqrt{1-f^2}$ survives
+        roughly: $R/R_{\max} = 0.85$--$0.91$ at $f = 0.5$ and $0.41$--$0.48$
+        at $f = 0.9$ in all cases of figure~\ref{fig:lowERt}. The collapse
+        occupies a smaller part of the lifetime as the energy falls (column,
+        $a = 1$: $27$--$40\%$ at $100\,$eV, $43$--$54\%$ at $1\,$keV,
+        $50$--$57\%$ at $10\,$keV), and at $10\,$eV it is $14$--$16\%$ of a
+        ns-scale lifetime.
+\end{itemize}
+
+\paragraph{Caveats for this range.} (i) Below $\sim100\,$eV the transport is
+nearly ballistic, where FLD is only an interpolation; results there are
+indicative at the factor-of-two level. (ii) The initial hot spot (Gaussian
+with $T_{\rm pk} = 10\,T_c$) has a normal radius that is not small compared
+with $R_{\max}$ at the lowest energies (about half of it for the sphere at
+$10\,$eV), so $R_{\max}$ and $t_{\rm life}$ there depend on the assumed
+size of the initial deposit, which should be taken from the actual
+energy-deposition process. (iii) The superfluid background caveat of
+section~\ref{sec:d68} applies unchanged.
+
+\section{Summary}
+
+\begin{itemize}
+  \item In a slab with insulating faces the hot column obeys 2D logarithmic
+        diffusion, with flux limiting. The energy parameter is
+        $\Delta Q_2 = \Delta E/(C_{Vc}T_c\ell_c^2d)$, and in the diffusive
+        regime $R_{\max}\simeq0.56\,\Delta Q_2^{1/2}\ell_c$ and
+        $t_{\rm life}\simeq0.36\,\Delta Q_2\,\ell_c^2/D_c$, about half of the
+        energy bound $1.117\,\Delta Q_2^{1/2}\ell_c$. In physical units these
+        are independent of $\ell_c$.
+  \item Flux limiting enlarges the region by up to $1.3$--$1.4$ (free-streaming
+        plateau $\simeq0.75$--$0.8\,\Delta Q_2^{1/2}\ell_c$) once
+        $\ell_c\gtrsim3R_{\max}^{\rm diff}$. In a real slab this regime
+        requires $d\ll\ell_c$, where wall scattering must be included.
+  \item Collapse (diffusive regime): $R_{\rm n}^2\simeq R_{\max}^2(1-f^2)$,
+        the excess energy in the normal region falls linearly at
+        $\simeq2.9\,C_{Vc}T_cD_c$ per unit thickness, and the collapse takes
+        $\simeq0.15$--$0.18\,\Delta Q_2\,\ell_c^2/D_c$ ($40$--$60\%$ of the lifetime).
+  \item Collapse (free streaming): a plateau just above $T_c$ with a stalled
+        edge cools through $T_c$ almost uniformly; the collapse lasts
+        $\sim0.5\,\Delta Q_2\,\ell_c^2/D_c$, a vanishing fraction of the
+        ballistic lifetime. This stage is the least reliable part of FLD.
+  \item $6.8\,\mu$m slab (section~\ref{sec:d68}): the column picture needs
+        $\Delta E\gtrsim30$--$100\,$keV, where transport is diffusive. Raising
+        $T_{\rm bg}$ from $0.7$ to $0.9\,T_c$ increases $R_{\max}$ from
+        $1.98$ to $3.70\,\mu{\rm m}\sqrt{\Delta E/{\rm keV}}$ and $t_{\rm life}$
+        from $0.041$ to $0.107\,\mu{\rm s}\times\Delta E/{\rm keV}$. The
+        collapse keeps the shape $R^2\simeq R_{\max}^2(1-f^2)$, with the
+        normal region losing energy at
+        $\simeq6(1-T_{\rm bg}^2/T_c^2)\,C_{Vc}T_cD_c$ per unit thickness.
+        Scattering off the walls ($\ell_{\rm eff}\le ad$, $a = 1$--$2$)
+        lengthens all times by $1.4$--$1.9$, enlarges $R_{\max}$ by
+        $2$--$11\%$, and leaves the collapse shape almost unchanged.
+  \item $10\,$eV--$10\,$keV in the $6.8\,\mu$m slab
+        (section~\ref{sec:lowE}): $R_{\max}\lesssim d$ throughout, so a
+        point deposit is a ball inside the slab below $\sim1$--$2\,$keV
+        ($R_{\max}\approx0.6$--$2.5\,\mu$m, $t_{\rm life}\approx11$--$100\,$ns
+        for $10\,$eV--$1\,$keV, $a=1$, $T_{\rm bg}=0.7\,T_c$). Transport is
+        flux-limited (near-ballistic below $\sim100\,$eV), wall scattering
+        matters only above $\sim0.3\,$keV, and the collapse keeps roughly
+        the shape $R\simeq R_{\max}\sqrt{1-f^2}$.
+\end{itemize}
+
+\end{document}

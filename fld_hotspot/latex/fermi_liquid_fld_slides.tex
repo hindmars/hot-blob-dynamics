@@ -1,0 +1,342 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+
+\title[FLD in a Fermi Liquid]{Flux-Limited Diffusion for Energy Transport\\ in a Fermi Liquid}
+\subtitle{Summary}
+\date{}
+
+\graphicspath{{figures/}}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Motivation}
+  \begin{itemize}
+    \item Evolution of energy density in a spherically symmetric Fermi-liquid \textbf{hot spot}
+    \item Interior: optically thick $\Rightarrow$ \textbf{diffusive}
+    \item Exterior: optically thin $\Rightarrow$ \textbf{free streaming}
+    \item Flux-limited diffusion (FLD) [Levermore \& Pomraning 1981]: a single equation valid across both regimes
+  \end{itemize}
+
+  \vfill
+  \footnotesize
+  C.~D. Levermore \& G.~C. Pomraning, ``A flux-limited diffusion theory,''
+  \emph{Astrophys.\ J.} \textbf{248}, 321--334 (1981).
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Fermi-liquid transport coefficients}
+  Heat capacity and thermal conductivity:
+  \[
+    C_V = C_{Vc}\frac{T}{T_c}, \qquad \kappa = \kappa_c\frac{T_c}{T}
+  \]
+  Energy density $E = \int_0^T C_V\,dT' = \dfrac{C_{Vc}}{2T_c}T^2$.
+
+  \bigskip
+  Dimensionless energy density:
+  \[
+    q \equiv \frac{E}{C_{Vc}T_c}, \qquad T = T_c\sqrt{2q}
+    \qquad (q=\tfrac12 \leftrightarrow T=T_c)
+  \]
+  \small $C_V$ is per unit volume, so $E$ is an energy density and $q$ is
+  dimensionless. A total energy needs a length scale:
+  $\Delta Q_0 = \Delta E/(C_{Vc}T_c\,\ell_c^3)$.
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Diffusion equation}
+  Fourier flux $\mathbf{F} = -\kappa\nabla T$ becomes a gradient of $\ln q$:
+  \[
+    \kappa\nabla T = \frac{\kappa_c T_c}{2}\,\nabla(\ln q)
+  \]
+  In spherical symmetry:
+  \[
+    \frac{\partial q}{\partial t}
+    = \frac{D_c}{2r^2}\frac{\partial}{\partial r}
+      \!\left(r^2\frac{\partial\ln q}{\partial r}\right),
+    \qquad
+    D_c \equiv \frac{\kappa_c}{C_{Vc}} = \frac{v_F\ell_c}{3}
+  \]
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Mean free path}
+  From kinetic theory $\kappa = C_V v_F \ell/3$:
+  \[
+    \ell = \frac{3\kappa}{C_V v_F} = \frac{\ell_c}{2q},
+    \qquad
+    \ell_c \equiv \frac{3\kappa_c}{C_{Vc}v_F}
+  \]
+  \begin{itemize}
+    \item $\ell \propto T^{-2}$: diverges as $T\to 0$ ($q\to0$)
+    \item Pauli blocking suppresses quasiparticle scattering
+    \item $\Rightarrow$ cold outer regions inevitably become free streaming
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Physical scales: $^3$He at 5.5 bar}
+  Data from Greywall (1980s):
+  \begin{center}\small
+  \begin{tabular}{lll}
+    \toprule
+    Mean free path at $T_c$ & $\ell_c$    & $6.49\,\mu$m \\
+    Critical temperature    & $T_c$       & $1.52\,$mK \\
+    Volumetric heat capacity at $T_c$ & $C_{Vc}$ & $1230\,$J\,K$^{-1}$m$^{-3}$ \\
+    Fermi velocity          & $v_F$       & $50.4\,$m\,s$^{-1}$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \small
+  Unit of energy:
+  \[
+    C_{Vc}T_c\,\ell_c^3
+    = 1230 \times 1.52\times10^{-3} \times (6.49\times10^{-6})^3\ {\rm J}
+    = 5.11\times10^{-16}\ {\rm J}
+    = 3.19\ {\rm keV}
+  \]
+  Unit of time ($D_c = v_F\ell_c/3 = 1.09\times10^{-4}\,$m$^2$s$^{-1}$):
+  \[
+    \frac{\ell_c^2}{D_c} = \frac{3\ell_c}{v_F} = 0.386\ \mu{\rm s}
+  \]
+  Physical deposits $\Delta E\gtrsim1\,$eV $\Leftrightarrow$
+  $\Delta Q_0\gtrsim3\times10^{-4}$; \ $\ell_c/v_F = 0.129\,\mu$s
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Flux limiting}
+  Gradient parameter (mean free path / gradient length):
+  \[
+    R \equiv \frac{\ell\,|\nabla E|}{E} = \frac{\ell_c}{2}\frac{|\nabla q|}{q^2}
+    \qquad
+    \begin{cases}
+      R\ll1 & \text{diffusive}\\
+      R\gg1 & \text{free streaming}
+    \end{cases}
+  \]
+  Levermore--Pomraning limiter:
+  \[
+    \lambda(R) = \frac{1}{R}\left(\coth R - \frac{1}{R}\right),
+    \qquad |\mathbf{F}| = \lambda(R)\,v_F\ell\,|\nabla E|
+  \]
+  \begin{itemize}
+    \item $R\to0$: $\lambda\to 1/3$ (isotropic angular average)
+    \item $R\to\infty$: $\lambda\to 1/R$, \ $|\mathbf{F}|\to v_F E$ \ (maximal flux; analogue of $cE_r$)
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{The FLD equation}
+  \[
+    \boxed{
+    \frac{\partial q}{\partial t}
+    = \frac{1}{r^2}\frac{\partial}{\partial r}
+      \!\left(\lambda(R)\,\frac{v_F\ell_c\,r^2}{2q}
+              \frac{\partial q}{\partial r}\right)
+    }
+    \qquad R = \frac{\ell_c}{2}\frac{|\partial_r q|}{q^2}
+  \]
+  \vspace{1em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Diffusion limit} ($\lambda\to\frac13$)
+      \[
+        \frac{\partial q}{\partial t}
+        = \frac{D_c}{2r^2}\frac{\partial}{\partial r}
+          \!\left(r^2\frac{\partial\ln q}{\partial r}\right)
+      \]
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Free streaming} ($\lambda\to\frac1R$)
+      \[
+        \frac{\partial q}{\partial t}
+        = -\frac{v_F}{r^2}\frac{\partial}{\partial r}(r^2 q)
+      \]
+      Outward advection at $v_F$, independent of material constants.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Self-similar scaling (diffusion limit)}
+  Diffusion limit: $\partial_t q = \tfrac{D_c}{2}\nabla^2 \ln q$ \ --- \ RHS is \textbf{independent of the amplitude} of $q$.
+
+  \medskip
+  Ansatz $q = t^{-a} f(r/t^b)$:
+  \[
+    \underbrace{t^{-a-1}}_{\partial_t q} \sim \underbrace{t^{-2b}}_{\nabla^2\ln q}
+    \;\Rightarrow\; a+1 = 2b,
+    \qquad
+    \underbrace{a = 3b}_{\text{energy conservation}}
+    \;\Rightarrow\; b = -1
+  \]
+  \begin{itemize}
+    \item No spreading, energy-conserving similarity solution: \emph{not} $t^{-3/2}f(r/t^{1/2})$
+    \item Logarithmic diffusion is ``fast diffusion'' with $m=0 < (n-2)/n = \tfrac13$ in 3D:
+          expect energy loss through the tail and finite-time extinction
+    \item Physically: the tail has $\ell\propto 1/q$ large $\Rightarrow$ $R\gg1$ there,
+          so pure diffusion is not self-consistent
+    \item The flux limiter caps $|\mathbf{F}|\le v_F E$ \ $\Rightarrow$ FLD is essential, not a refinement
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Numerical solution: set-up}
+  \begin{itemize}
+    \item Finite volumes on spherical shells, implicit (BDF) time stepping;
+          energy conserved to $\sim 10^{-15}$
+    \item Initial Gaussian energy excess on a uniform background:
+          \[
+            q(r,0) = q_{\rm bg} + (q_{\rm pk}-q_{\rm bg})\,e^{-r^2/r_0^2},
+            \qquad T_{\rm pk} = 10\,T_c,\quad T_{\rm bg} = 0.7\,T_c
+          \]
+    \item Units: lengths in $\ell_c$, times in $\ell_c^2/D_c$ \ ($D_c = 1$)
+    \item Dimensionless initial excess energy:
+          \[
+            \Delta Q_0 \equiv \frac{\Delta E}{C_{Vc}T_c\,\ell_c^3}
+            = \frac{\pi^{3/2}}{2}\,\frac{T_{\rm pk}^2-T_{\rm bg}^2}{T_c^2}
+              \left(\frac{r_0}{\ell_c}\right)^3
+          \]
+    \item Normal region: $T > T_c$; \ $R_{\max}$ = its largest radius,
+          $t_{\rm life}$ = time at which it disappears
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Hot-spot evolution}
+  \centering
+  \includegraphics[width=0.95\textwidth]{fld_hotspot_Tp10_Tb0.7_eps1.png}
+
+  \raggedright\small
+  $T_{\rm pk} = 10\,T_c$, $\ell_c/r_0 = 1$ (here $r$ in $r_0$, $t$ in $r_0/v_F$). The core cools slowly
+  while a warm halo spreads; then the hot spot collapses abruptly to the
+  background temperature.
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Maximum normal-phase radius: diffusive regime}
+  \centering
+  \includegraphics[width=0.88\textwidth]{fld_rmax_scan_Tp10_Tb0.7_dq100-10000.png}
+
+  \raggedright\small
+  For $\Delta Q_0 = 10^2$--$10^4$:
+  \[
+    R_{\max} \simeq 0.500\,\Delta Q_0^{1/3}\,\ell_c,\qquad
+    t_{\max} \simeq 0.12\,\Delta Q_0^{2/3}\,\frac{\ell_c^2}{D_c},\qquad
+    t_{\rm life} \simeq 0.27\,\Delta Q_0^{2/3}\,\frac{\ell_c^2}{D_c}
+  \]
+  Diffusion limit is scale-free ($r\to ar$, $t\to a^2t$): flux limiter changes
+  $R_{\max}$ by $\le 0.03\%$.
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Upper bound from energy conservation}
+  \begin{itemize}
+    \item $T \ge T_{\rm bg}$ everywhere, so a normal ball of radius $R$ holds
+          excess energy $\ge (q_c - q_{\rm bg})\,\tfrac{4\pi}{3}R^3$, \ $q_c = \tfrac12$
+    \item Independent of the transport:
+          \[
+            R_{\max} \le \left[\frac{3\,\Delta Q_0}{2\pi\,(1-T_{\rm bg}^2/T_c^2)}\right]^{1/3}\ell_c
+            \simeq 0.978\,\Delta Q_0^{1/3}\,\ell_c
+          \]
+    \item Reached only if all the excess energy sat uniformly at $T = T_c$
+          inside the ball
+    \item Pure diffusion ($T_{\rm pk} = 10\,T_c$): $0.500$, i.e.\ $51\%$ of the bound
+    \item Free-streaming limit: $\approx 0.72$, i.e.\ $74\%$ of the bound
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Crossover to free streaming at small $\Delta Q_0$}
+  \centering
+  \includegraphics[width=0.95\textwidth]{fld_rmax_scan_Tp10_Tb0.7_dq1e-08-10000_compare.png}
+
+  \raggedright\small
+  \begin{tabular}{@{}ll@{}}
+    $\Delta Q_0 \gtrsim 1$ & diffusive: FLD $R_{\max}$ within $1\%$ of diffusion \\
+    $10^{-5}\lesssim\Delta Q_0\lesssim 1$ & crossover: $R_{\max}$ up by $1.01$ ($\Delta Q_0=1$), $1.23$ ($10^{-2}$), $1.39$ ($10^{-4}$) \\
+    $\Delta Q_0\lesssim 10^{-5}$ & free-streaming edge: $R_{\max}\simeq 0.72\,\Delta Q_0^{1/3}\,\ell_c$; \ $t\propto\Delta Q_0^{1/3}$ \\
+    & \quad (unphysical at $5.5\,$bar: $\Delta E\lesssim0.03\,$eV)
+  \end{tabular}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Dependence on peak temperature}
+  \centering
+  \includegraphics[width=0.84\textwidth]{fld_rmax_compare_Tpeak.png}
+
+  \raggedright\small
+  \begin{tabular}{@{}lccc@{}}
+    $T_{\rm pk}/T_c$ & $3$ & $10$ & $30$ \\
+    $R_{\max}/\Delta Q_0^{1/3}$: diffusion $\to$ free streaming
+      & $0.59\to0.66$ & $0.50\to0.72$ & $0.43\to0.75$ \\
+    largest FLD/diffusion ratio & $1.13$ & $1.44$ & $1.74$
+  \end{tabular}
+
+  \medskip
+  Onset is universal: $1\%$ effect at $\ell_c\approx 2R_{\max}^{\rm diff}$
+  for all three $\Rightarrow$ controlled by the $T\approx T_c$ edge, not the core.
+  ($T_{\rm pk}\le30\,T_c$: Fermi-liquid $C_V\propto T$, $\kappa\propto1/T$.)
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Physical picture}
+  \begin{itemize}
+    \item The hot core stays opaque: $\ell = \ell_c\,T_c^2/T^2 < r_0$ down to
+          $\Delta Q_0\approx3\times10^{-4}$ ($T_{\rm pk} = 10\,T_c$)
+    \item Flux limiting acts at the \textbf{edge} of the normal region,
+          where $T\approx T_c$ and $\ell\approx\ell_c$
+    \item It matters once $\ell_c$ exceeds the size of the region
+          (onset at $\ell_c\approx 2R_{\max}^{\rm diff}$)
+    \item Capping the flux at $v_F E$ slows energy loss from the normal region
+          $\Rightarrow$ it grows \textbf{larger} and lives \textbf{longer}
+    \item Free-streaming regime: edge moves out at $\approx v_F$, interior
+          flattens to $T_c$, whole region vanishes at once
+          ($t_{\max}\approx t_{\rm life}$)
+    \item Free streaming is also scale-free: $R_{\max}\propto\Delta Q_0^{1/3}$
+          again, but ballistic times $t\propto r_0/v_F\propto\Delta Q_0^{1/3}$;
+          lifetime $\sim 300\times$ diffusive at $\Delta Q_0 = 10^{-8}$
+    \item Free-streaming plateau needs $\Delta E\lesssim0.03\,$eV: unphysical.
+          For $\Delta E\gtrsim1\,$eV, FLD enlarges $R_{\max}$ by at most
+          $1.10$, $1.37$, $1.62$ ($T_{\rm pk} = 3$, $10$, $30\,T_c$);
+          $<5\%$ above $\sim$0.1--2\,keV
+  \end{itemize}
+\end{frame}
+
+%---------------------------------------------------------------
+\begin{frame}{Summary}
+  \centering
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Symbol & Definition & Meaning \\
+    \midrule
+    $q$        & $E/(C_{Vc}T_c)$                 & dimensionless energy density \\
+    $\ell_c$   & $3\kappa_c/(C_{Vc}v_F)$          & mean free path at $T_c$ \\
+    $D_c$      & $\kappa_c/C_{Vc} = v_F\ell_c/3$ & thermal diffusivity at $T_c$ \\
+    $R$        & $(\ell_c/2)\,|\nabla q|/q^2$    & diffusion-to-streaming ratio \\
+    $\Delta Q_0$ & $\Delta E/(C_{Vc}T_c\ell_c^3)$ & initial excess energy \\
+    \bottomrule
+  \end{tabular}
+
+  \bigskip
+  \raggedright
+  Hot spot with $T_{\rm bg} = 0.7\,T_c$ ($T_{\rm pk} = 10\,T_c$ unless stated):
+  \begin{itemize}
+    \item Normal region grows, then collapses abruptly
+    \item $R_{\max}\propto\Delta Q_0^{1/3}$ in both limits: $0.500$ (diffusive)
+          $\to 0.72$ (free-streaming edge), bound $0.978$
+    \item Flux limiting sets in at $\ell_c\approx 2R_{\max}^{\rm diff}$ for
+          $T_{\rm pk} = 3$, $10$ and $30\,T_c$: controlled by the edge of the
+          normal region, not by the core
+  \end{itemize}
+\end{frame}
+
+\end{document}

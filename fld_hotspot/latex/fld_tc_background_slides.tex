@@ -1,0 +1,272 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamerfont{frametitle}{size=\large}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+\title{Hot-spot temperature backgrounds near $T_c$\\ for order-parameter simulations}
+\subtitle{Fermi-liquid vs equilibrium-superfluid heat transport in a $6.8\,\mu$m $^3$He slab}
+\author{}
+\date{}
+
+\graphicspath{{figures/}}
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Set-up}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Hot spot in a $6.8\,\mu$m slab of $^3$He-B, $5.5\,$bar
+  \item Deposit $\Delta E = 0.1$--$10\,$keV
+  \item Peak $T_{\rm pk}=10\,T_c$ (also $30\,T_c$, slide 4)
+  \item Background $T_{\rm bg} = 0.7$--$0.9\,T_c$
+  \item Two limiting geometries:
+  \begin{itemize}
+    \item \emph{sphere}: point deposit inside the slab
+    \item \emph{column}: track across the slab
+  \end{itemize}
+  \item Heat transport: flux-limited diffusion with diffuse wall scattering (next slide)
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{block}{Goal}
+Background $T(r,t)$ for TDGL simulations of the order parameter,
+from maximum normal radius ($t_{\max}$) to disappearance ($t_{\rm life}$),
+accurate near $T_c$.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Heat transport}
+Units: $T$ in $T_c$, energy density $q$ in $C_{Vc}T_c$. Fermi liquid: $C_N = C_{Vc}T$,
+$\kappa_N\propto1/T$, $\ell = \ell_c/T^2$, so the normal-state (quasiparticle)
+energy density is $q_N = T^2/2$.
+
+Flux-limited diffusion (Levermore--Pomraning):
+\[
+  \boxed{\;\partial_tq = -\nabla\cdot\mathbf F,\quad
+  \mathbf F = -\lambda(R)\,v_F\ell_{\rm eff}\nabla q_N,\quad
+  R = \frac{\ell_{\rm eff}|\nabla q_N|}{q_N},\quad
+  \lambda = \frac1R\Big(\coth R-\frac1R\Big)\;}
+\]
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+  \item $R\to0$: $\lambda\to1/3$, diffusion, $\mathbf F = -\kappa_N\nabla T$
+  \item $R\to\infty$: free streaming, $|\mathbf F|\to v_Fq_N$
+  \item Diffuse scattering at the slab faces:\\
+        $1/\ell_{\rm eff} = 1/\ell + 1/(ad)$, $d = 6.8\,\mu$m, $a = 1$
+  \item Equation of state $q(T)$: FL or SF (slide 5)
+\end{itemize}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{block}{Scales at $T_c$, $5.5\,$bar}
+$\ell_c = 6.49\,\mu$m, $\ell_{\rm eff} = 3.3\,\mu$m\\
+$D_c = v_F\ell_c/3 = 0.109\,\mu{\rm m}^2/{\rm ns}$\\
+$D_T = D_c\,\ell_{\rm eff}/\ell_c = 0.056\,\mu{\rm m}^2/{\rm ns}$\\
+$C_{Vc}T_c = 11.7\,{\rm eV}/\mu{\rm m}^3$\\
+$\tau_0 = \pi\hbar/16k_BT_c = 0.99\,$ns
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Sensitivity to the peak temperature: sphere}
+\centering
+\includegraphics[width=0.84\textwidth]{fld_d68_tpeak_Rt_sphere_slides.png}\\[-1mm]
+{\footnotesize $\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$; circles: $t_{\rm life}$. The $30\,T_c$ deposit is $2.1\times$ narrower.
+Dotted: heat equation with the same $R_{\max}$ and collapse time.}\\[2mm]
+\small
+\begin{itemize}
+  \item $T_{\rm pk} = 30$ vs $10\,T_c$: $t_{\max}$ $28$--$30\,$ns later; $R_{\max}$ ratio $0.93$--$0.98$, $t_{\rm coll}=t_{\rm life}-t_{\max}$ ratio $0.90$--$1.02$
+  \item Heat equation: $Q_h = C_{Vc}(T_c-T_{\rm bg})(2\pi e/n)^{n/2}R_{\max}^n$ is $0.79\,\Delta E$ (FL), $0.47\,\Delta E$ (SF)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Sensitivity to the peak temperature: column}
+\centering
+\includegraphics[width=0.84\textwidth]{fld_d68_tpeak_Rt_column_slides.png}\\[-1mm]
+{\footnotesize As previous slide; the $30\,T_c$ deposit is $3\times$ narrower.}\\[2mm]
+\small
+\begin{itemize}
+  \item $T_{\rm pk} = 30$ vs $10\,T_c$: $t_{\max}$ $8$--$9\,$ns later; $R_{\max}$ ratio $1.00$, $t_{\rm coll}$ ratio $0.99$--$1.02$
+  \item Over $0.1$--$10\,$keV, $T_{\rm bg}=0.7$--$0.9$, FL and SF\footnote[frame]{FL: Fermi-liquid background, normal-state energy density at all $T$.
+  SF: equilibrium-superfluid background, GL strong-coupling energy density below $T_c$, gap following $T$ (next slide).}: SF/FL ratios change by $\lesssim5\%$
+  \item Heat equation: $Q_h = 0.97\,\Delta E$ (FL), $0.53\,\Delta E$ (SF)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Two backgrounds}
+The flux is always carried by quasiparticles, driven by $q_N = T^2/2$ with the
+normal conductivity. The backgrounds differ only in the total energy density
+$q(T)$ below $T_c$.
+\vspace{2mm}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Fermi liquid (FL)}
+\begin{itemize}
+  \item $q = T^2/2$ at all $T$
+  \item No condensation energy
+  \item Consistent if TDGL feeds the latent heat back into $T$
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Equilibrium superfluid (SF)}
+\begin{itemize}
+  \item $q = T^2/2 - \epsilon(T)$, $\epsilon$: GL strong-coupling condensation energy
+  \item Gap follows $T$: latent heat released at $T_c$
+  \item $C_s/C_N = 2.59$ just below $T_c$
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{2mm}
+Consequences for SF:
+\begin{itemize}
+  \item Heating the background to $T_c$ costs $2.5\times$ more energy
+  \item Diffusivity $\kappa_N/C_s$ in the superfluid is $2.6\times$ lower
+  \item Do not add latent-heat feedback in TDGL on top of the SF background
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{FLD vs pure diffusion ($\lambda = 1/3$)}
+\centering
+\includegraphics[width=0.9\textwidth]{fld_d68_fld_vs_diff_slides.png}\\[-1mm]
+{\footnotesize Ratios FLD/diffusion, same walls and $q(T)$; grey band $\pm3\%$}\\[1mm]
+\small
+\begin{itemize}
+  \item $R_{\max}$, $t_{\rm coll}$: diffusive above $1\,$keV, within $1\%$, $3\%$
+        (SF at $0.7\,T_c$: $4\%$, $14\%$)
+  \item Flux limiting delays the expansion: $t_{\max}$ up to $1.8\times$ longer at
+        $1\,$keV, up to $17\times$ at $10\,$eV
+  \item Below $\sim100\,$eV the results depend on the FLD interpolation
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Maximum radius against background temperature \quad {\normalsize ($\Delta E = 1\,$keV)}}
+\centering
+\includegraphics[width=0.95\textwidth]{fld_d68_rmax_vs_t_1keV_slides.png}\\[-1mm]
+{\footnotesize Points: simulation; lines:
+$R_{\max} = B\left(1-c\sqrt{1-t}\right)\left[\Delta E/(1-t^2)\right]^{1/n}$,
+$n = 3$ sphere, $2$ column}\\[1mm]
+\small
+\begin{itemize}
+  \item Formula within $2\%$; diverges at $T_c$ as $(1-t)^{-1/3}$ (sphere), $(1-t)^{-1/2}$ (column)
+  \item SF/FL $\approx 0.83$ (sphere), $0.73$ (column), almost independent of $t$
+  \item Sphere fills the slab ($R_{\max} = d/2$) above $t = 0.87$ (FL), $0.92$ (SF)
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{A three-parameter model for $t_{\max}\le t\le t_{\rm life}$}
+Spreading Gaussian in $\phi = (T^2-T_{\rm bg}^2)/2$, with $\int\phi\,d^nr = \Phi$:
+\[
+  \boxed{\;T(r,t)^2 = T_{\rm bg}^2 + \frac{2\Phi}{(\pi w^2)^{n/2}}\,e^{-r^2/w^2},
+  \qquad w^2 = 4D\,(t-t_0)\;}
+\]
+\vspace{-2mm}
+\centerline{$n = 3$ (sphere), $2$ (column); three parameters $\Phi$, $D$, $t_0$}
+\vspace{1mm}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+Analytic near $T_c$, with $\phi_c = (1-T_{\rm bg}^2)/2$:
+\begin{align*}
+  R_{\rm n}^2 &= w^2\ln\frac{\Phi}{(\pi w^2)^{n/2}\phi_c}\\
+  |\partial_rT|_{T_c} &= \frac{2R_{\rm n}\phi_c}{w^2}\\
+  -\partial_tT|_{T_c} &= \frac{4D\phi_c}{w^2}\left(\frac n2-\frac{R_{\rm n}^2}{w^2}\right)
+\end{align*}
+\end{column}
+\begin{column}{0.47\textwidth}
+Fitted to simulations, $T\le1.2\,T_c$ only:
+\begin{itemize}
+  \item FL: $D\approx D_T$ ($0.75$--$1.03\,D_T$),\\
+        $\Phi = 0.75$--$0.97\,\Delta E/C_{Vc}T_c$
+  \item SF: $D = 0.46$--$0.86\,D_T$,\\
+        $\Phi = 0.41$--$0.46\,\Delta E/C_{Vc}T_c$\\
+        (rest is condensation energy)
+  \item $t_0 = 0.25$--$0.9\,t_{\max}$
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Profiles after $t_{\max}$ \quad {\normalsize ($\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$)}}
+\centering
+\vspace*{-2mm}\includegraphics[width=\textwidth]{fld_tc_background_prof_slides.png}\\[0mm]
+{\footnotesize Thick faint: simulation. Thin: Gaussian model.
+$s = (t-t_{\max})/(t_{\rm life}-t_{\max})$. Right: FL (black) and SF (orange)
+compared at the same stage of the collapse.}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{At the $T_c$ contour \quad {\normalsize ($\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$)}}
+\centering
+\vspace*{-2mm}\includegraphics[width=\textwidth]{fld_tc_background_tc_slides.png}\\[0mm]
+{\footnotesize Radius, gradient and cooling rate at $T = T_c$. Black: FL, orange: SF.
+Thick faint: simulation, thin: Gaussian model.}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{How the backgrounds differ near $T_c$}
+\begin{itemize}
+  \item \textbf{Smaller, shorter-lived normal region} with SF: $R_{\max}$
+        $7$--$17\%$ (sphere), $17$--$27\%$ (column) smaller
+  \item \textbf{Steeper at $t_{\max}$}: $|\partial_rT|_{T_c}$ is $1.5$--$2.4\times$
+        larger with SF (narrower warm halo)
+  \item \textbf{Flattening late in the collapse}: the superfluid outside acts as a
+        low-diffusivity heat sink, and the normal interior evens out just above $T_c$
+  \item \textbf{Quench rate at $T_c$}, centre vs edge, $Q(0.3R_{\max})/Q(0.8R_{\max})$:
+        \begin{itemize}
+          \item FL: $1.1$--$1.3$ (nearly uniform quench)
+          \item SF: $0.33$--$0.51$ (centre quenched $2$--$3\times$ more slowly)
+        \end{itemize}
+  \item Quench times at mid-collapse, $\tau_Q = T_c/|\partial_tT|$:
+        $30$--$200\,$ns ($0.1\,$keV), $0.2$--$2\,\mu$s ($1\,$keV),
+        $1$--$20\,\mu$s ($10\,$keV), all $\gg\tau_0$
+  \item \textbf{Gaussian model}: accurate for FL ($\delta T\lesssim0.06\,T_c$,
+        gradient within $10$--$20\%$). For SF it gets $T$ and $R_{\rm n}$ right,
+        but misses the flattening $\Rightarrow$ use the simulated profiles for SF
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Summary}
+\begin{itemize}
+  \item Simple backgrounds for the collapse of a hot spot near $T_c$:
+        three-parameter Gaussian (FL), tabulated simulation (SF)
+  \item The condensation energy changes the quench near $T_c$ qualitatively:
+        steeper at first, then a slow final crossing of a flattened centre
+\end{itemize}
+\vspace{3mm}
+\begin{block}{Caveats}
+\begin{itemize}
+  \item SF assumes the gap follows $T$; gap growth takes $\sim10$--$35\,$ns,
+        comparable with collapse at $\lesssim100\,$eV
+  \item Normal conductivity used below $T_c$; leading Fermi-liquid forms of $C_V$, $\kappa$
+  \item FLD assumes all quasiparticles move at $v_F$; below $T_c$ the group velocity is
+        $v_F|\xi|/E$, thermal mean $0.85\,v_F$ ($T=0.9$), $0.64\,v_F$ ($0.7$) (BCS):
+        superfluid transport overestimated
+  \item Below $\sim1\,$keV, $R_{\max}<\ell_{\rm eff}$: FLD only interpolates (slide 6)
+  \item Wall scattering uncertain ($a=1$ used; $a=2$ gives $D_T$ $30\%$ higher)
+\end{itemize}
+\end{block}
+\end{frame}
+
+\end{document}

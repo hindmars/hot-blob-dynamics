@@ -1,0 +1,23 @@
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+*.pyc
+
+# run logs and superseded results
+code/logs_*/
+old/
+
+.DS_Store

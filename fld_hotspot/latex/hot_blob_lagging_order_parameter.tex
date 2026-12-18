@@ -1,0 +1,319 @@
+\documentclass[onecolumn, 12pt, nofootinbib]{revtex4-2}
+%
+\usepackage{graphicx}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{xcolor}%
+%
+% begin Mark's favourite macros
+%
+\def\al{\alpha}
+\def\be{\beta}
+\def\ga{\gamma}
+\def\de{\delta}
+\def\ep{\epsilon}
+\def\ze{\zeta}
+\def\et{\eta}
+\def\th{\theta}
+\def\ka{\kappa}
+\def\la{\lambda}
+\def\rh{\rho}
+\def\si{\sigma}
+\def\ta{\tau}
+\def\ph{\phi}
+\def\ps{\psi}
+\def\om{\omega}
+\def\De{\Delta}
+\def\Ga{\Gamma}
+\def\La{\Lambda}
+\def\pa{\partial}
+
+\newcommand{\ben}{\begin{equation}}
+\newcommand{\een}{\end{equation}}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\bit}{\begin{itemize}}
+\newcommand{\eit}{\end{itemize}}
+\newcommand{\vev}[1]{\left\langle#1\right\rangle}
+\newcommand{\half}{\frac12}
+\newcommand{\bx}{\textbf{x}}
+\newcommand{\bF}{\textbf{F}}
+%
+% end Mark's favourite macros
+%
+
+%
+%	Article-specific macros (as in A_phase_lifetime_KZ_percolation.tex)
+%
+\newcommand{\hethree}{$^3$He}
+\newcommand{\kB}{k_\text{B}}		% Boltzmann constant
+\newcommand{\Nf}{N(0)}		% density of states at Fermi surface (one spin)
+\newcommand{\noise}{\zeta}  % noise in Langevin equations
+\newcommand{\Qi}{Q_\text{i}}
+\newcommand{\kF}{k_\text{F}}		% Fermi wavenumber
+\newcommand{\Gi}{\text{Gi}}
+\newcommand{\xiKZ}{\xi_\text{KZ}}		% KZ length
+\newcommand{\Rn}{R_\text{n}}
+\newcommand{\Tc}{T_\text{c}}		% critical temperature
+\newcommand{\TKZ}{T_\text{KZ}}		% KZ temperature
+\newcommand{\tmax}{t_\text{max}}	% time of max radius of hot blob
+\newcommand{\tend}{t_\text{end}}	% time normal region disappears
+\newcommand{\tq}{\ta_\text{Q}}		% quench time
+\newcommand{\vF}{v_\text{F}}		% Fermi velocity
+\newcommand{\xiGL}{\xi_\text{GL}}		% GL length
+\newcommand{\LD}{L_\text{D}}		% diffusion-relaxation scale
+%	new in this note
+\newcommand{\UN}{U_\text{N}}		% quasiparticle (normal) energy density
+\newcommand{\ec}{e_\text{c}}		% condensate energy density at fixed gap
+\newcommand{\tord}{t_\text{ord}}	% ordering time
+\newcommand{\vfr}{v_\text{fr}}		% ordering front speed
+\newcommand{\Kn}{\mathcal{R}}		% flux-limiter argument
+\newcommand{\lk}{\la_\ka}		% transport mean free path
+%
+%	For in-line comments
+\newcommand{\mbhc}[1]{[MBH: \textcolor{blue}{#1}]}
+
+\graphicspath{{figures/}}
+\begin{document}
+
+\title{Cooling of a hot blob with a lagging order parameter}
+\date{\today}
+
+\maketitle
+
+\section{Purpose}
+
+A localised energy injection $\Qi\sim 1$ keV makes a normal region of
+radius $\Rn\sim 2$--$4\,\mu$m, which cools on a time of order
+$10^2$\,ns.  This is not long compared with the order parameter relaxation
+time near $\Tc$, so the superfluid does not re-form instantaneously as the
+temperature falls through $\Tc$.  This note sets out a model for the coupled
+evolution of the temperature and the gap, and answers the question of which
+heat capacity controls the cooling.  The notation follows
+\texttt{A\_phase\_lifetime\_KZ\_percolation.tex}: $\Nf = m^*\kF/2\pi^2\hbar^2$ is the
+one-spin density of states at the Fermi surface, $\al(T) = (T/\Tc - 1)\Nf/3$,
+$\be_\phi(T) = \be_0\left(b^\text{wc}_\phi + b^\text{sc}_\phi T/\Tc\right)$,
+$\ga_c$ the TDGL dissipation parameter, $\tau_0 = \pi\hbar/16\kB\Tc$,
+$\lk$ the transport mean free path and $D_{t,c}$ the thermal diffusivity at
+$\Tc$.  We write formulas for the B phase; the A phase follows by
+$b_B\to b_A$.
+
+\section{Energy density with a frozen order parameter}
+
+The free energy density of phase $\phi$ is
+\ben
+f(T,\De) = f_\text{N}(T) + \al(T)\De^2 + \be_\phi(T)\De^4 ,
+\label{e:f}
+\een
+where $f_\text{N}$ is the normal-phase free energy.  The corresponding
+energy density, at fixed $\De$, is $u = f - T\,\pa_T f|_\De$. The normal part
+gives the quasiparticle energy
+\ben
+\UN(T) = \half C_N(\Tc)\,\frac{T^2}{\Tc},\qquad C_N(T) = C_N(\Tc)\frac{T}{\Tc},
+\een
+with
+$C_N = (2\pi^2/3)\Nf\kB^2T$.  Because $\al$ and $\be_\phi$ are linear in $T$,
+the condensate part of the energy density is independent of temperature:
+\ben
+\ec(\De) = \left(\al - T\al'\right)\De^2 + \left(\be_\phi - T\be_\phi'\right)\De^4
+= -\frac{\Nf}{3}\De^2 + \be_0 b^\text{wc}_\phi \De^4 .
+\label{e:ec}
+\een
+The strong-coupling correction $b^\text{sc}_\phi$ drops out of the energy (it
+contributes only to the entropy).  Including the gradient energy, the total
+energy density is
+\ben
+u(T,\De) = \UN(T) + \ec(\De) + K(\nabla\De)^2,
+\label{e:u}
+\een
+with $K = (\Nf/3)(\xiGL^0)^2$, so that $\xiGL(T) = \xiGL^0|1-T/\Tc|^{-1/2}$.
+
+The key consequence is
+\ben
+\left.\frac{\pa u}{\pa T}\right|_\De = C_N(T) .
+\een
+The heat capacity at fixed gap is the normal one.  The equilibrium excess
+$\De C_V^\phi$ comes entirely from the change of the gap with temperature,
+i.e.\ from building or destroying the condensate.  If the gap cannot keep up
+with the temperature, that channel is closed.  (Beyond GL, the full BCS
+quasiparticle heat capacity at fixed gap is $1.0$--$1.2\,C_N$ for
+$0.6 < T/\Tc < 0.9$, compared with an equilibrium $1.3$--$2.2\,C_N$.)
+
+\section{Delayed release of the condensation energy}
+
+In equilibrium $\De_\phi^2 = -\al/2\be_\phi$, and the energy stored in the
+condensate is, in units of $C_N(\Tc)\Tc$ and with $t = T/\Tc$,
+\ben
+\ep_\phi(t) \equiv -\frac{\ec(\De_\phi)}{C_N(\Tc)\Tc}
+= r_\phi(t)(1-t)\left[1 - \frac{b^\text{wc}_\phi}{2b_\phi(t)}(1-t)\right],
+\qquad r_\phi(t) = \frac{20}{7\ze(3)b_\phi(t)},
+\label{e:eps}
+\een
+where $b_\phi(t) = b^\text{wc}_\phi + b^\text{sc}_\phi t$ and $r_\phi(1) =
+\De C_V^\phi/C_N$ at $\Tc$.  In weak coupling $\ep_\phi = \half r_\phi(1-t^2)$.
+
+Suppose a region has cooled to $t$ while still normal.  When it orders at
+fixed energy it reheats to $t_f$, given by
+\ben
+\half\left(t_f^2 - t^2\right) = \ep_\phi(t_f) ,
+\qquad\text{weak coupling:}\quad t_f^2 = \frac{r_\phi + t^2}{1 + r_\phi} .
+\label{e:tf}
+\een
+Since $\UN(T) < \UN(\Tc)$, $t_f < 1$: the region never re-enters the normal
+phase.
+
+\begin{table}[h]
+\begin{tabular}{c c c c c c}
+$t$ & $\ep_B$ (wc) & $\ep_B$ (sc, 5.5 bar) & $t_f$ (wc) & $t_f$ (sc, 5.5 bar) & $t_f$ (BCS) \\
+\hline
+0.6 & 0.456 & 0.478 & 0.858 & 0.866 & 0.845 \\
+0.7 & 0.364 & 0.386 & 0.889 & 0.895 & 0.881 \\
+0.8 & 0.257 & 0.277 & 0.923 & 0.927 & 0.920 \\
+0.9 & 0.135 & 0.148 & 0.960 & 0.962 & 0.959 \\
+\end{tabular}
+\caption{\label{t:reheat} Condensation energy $\ep_B$ in units of
+$C_N(\Tc)\Tc$, and temperature $t_f$ reached when a region supercooled to $t$
+orders at fixed energy. GL with weak coupling ($b_B = 5/3$) and with the
+Wiman--Sauls strong-coupling correction $b^\text{sc}_B(5.5\,\text{bar}) =
+-0.169$; the last column is the full weak-coupling BCS result. }
+\end{table}
+
+The reheating is substantial: a region that supercools to $0.7\Tc$ and then
+orders returns to about $0.89\Tc$.  GL is accurate to about 1\% in $t_f$
+down to $t = 0.7$ (Table~\ref{t:reheat}), but it overestimates the energy
+stored at a given background temperature further from $\Tc$: the energy
+needed to heat the background from $T_0 = 0.7\Tc$ to $\Tc$ is
+$[\half(1-t_0^2) + \ep_B(t_0)]C_N(\Tc)\Tc$, which is $2.4$--$2.5$ times the
+normal-phase value in GL and $2.1$ times in BCS.
+
+\section{Coupled equations}
+
+Energy conservation, with the condensate energy current from the gradient
+term, reads
+\ben
+\pa_t\left[\UN(T) + \ec(\De) + K(\nabla\De)^2\right]
++ \nabla\cdot\left(\bF - 2K\,\dot\De\,\nabla\De\right) = 0 .
+\label{e:energy}
+\een
+The quasiparticle heat flux is given by flux-limited diffusion,
+\ben
+\bF = -\La(\Kn)\,\vF\lk(T)\,\nabla \UN, \qquad
+\Kn = \frac{\lk|\nabla\UN|}{\UN},\qquad
+\La(\Kn) = \frac{1}{\Kn}\left(\coth\Kn - \frac{1}{\Kn}\right),
+\label{e:flux}
+\een
+with $\lk(T) = \lk(\Tc)(\Tc/T)^2$, or, in a lake of depth $d$,
+$1/\lk \to 1/\lk + 1/a d$ with $a = 1$--$2$. (We use $\La$ for the
+Levermore--Pomraning limiter to avoid a clash with the constants $\la$,
+$\la'$ of the KZ note.)  In the diffusive limit $\La\to1/3$ and
+$\bF\to -\ka\nabla T$ with $\ka = C_N\vF\lk/3$, $D_t = \ka/C_N$.
+
+The order parameter obeys the TDGL equation of the KZ note, extended to
+include the nonlinear term and noise,
+\ben
+\ga_c\,\pa_t\De = K\nabla^2\De - \al(T)\De - 2\be_\phi(T)\De^3 + \noise ,
+\qquad
+\vev{\noise(\bx,t)\noise(\bx',t')} = \ga_c\kB T\,\de^3(\bx - \bx')\de(t - t'),
+\label{e:tdgl}
+\een
+normalised so that the equilibrium distribution is
+$\propto\exp(-F_\text{GL}/\kB T)$, with $F_\text{GL} = \int[\al\De^2 +
+\be_\phi\De^4 + K(\nabla\De)^2]$.  The linearised relaxation rate is
+$|\al|/\ga_c = |1-t|/\tau_0$.
+
+Written as an equation for the temperature,
+\ben
+C_N(T)\,\pa_t T = -\nabla\cdot\bF
+\;-\; \pa_t\left[\ec(\De) + K(\nabla\De)^2\right] + \nabla\cdot\left(2K\dot\De\nabla\De\right),
+\een
+the growth of the gap acts as a heat source, a latent heat spread over the
+time the gap takes to form.  In the dimensionless variables of the FLD hot-spot
+code, $q = \UN/C_N(\Tc)\Tc = t^2/2$, this is one extra source term,
+$-\pa_t\ec/C_N(\Tc)\Tc$, on the right-hand side of the existing equation.
+
+\paragraph*{Initial and boundary conditions.} Before the injection
+$\De = \De_\phi(T_0)$.  The injection is modelled as before (e.g.\ a
+Gaussian temperature profile with peak $T_\text{pk}$ carrying energy $\Qi$),
+with $\De$ set to zero where $T > \Tc$, and the energy budget computed from
+Eq.~\eqref{e:u}.  Where the heating takes the background above $\Tc$, the
+TDGL equation destroys the gap at rate $(t-1)/\tau_0$, and the condensation
+energy is drawn from the heat automatically.
+
+\section{Time scales at 5.5 bar}
+
+\begin{itemize}
+\item Order parameter relaxation: $\tau_0 = \pi\hbar/16\kB\Tc = 0.99$\,ns;
+the gap grows or decays at rate $|1-t|/\tau_0$.
+\item Ordering from fluctuations: starting from thermal fluctuations in a
+volume $\xiGL^3$, the gap must grow by a factor
+$\sim[\Gi(1-t)^{1/2}]^{1/2}$, i.e.\ $n_f\simeq \half\ln[\Gi(1-t)^{1/2}]\approx
+3$--$4$ e-foldings.  So $\tord \approx n_f\tau_0/(1-t)$, about 12\,ns at
+$t = 0.7$ and 35\,ns at $t = 0.9$.
+\item Ordering front: the superfluid can also invade a supercooled normal
+region from outside, at the linear spreading speed of Eq.~\eqref{e:tdgl},
+\ben
+\vfr = \frac{2\sqrt{K|\al|}}{\ga_c} = \frac{2\xiGL^0}{\tau_0}(1-t)^{1/2}
+\simeq 53\,(1-t)^{1/2}\ \text{m\,s}^{-1},
+\een
+with $\xiGL^0 = 26$\,nm.  Crossing a $2.5\,\mu$m region at $t\approx0.85$
+takes $\sim 120$\,ns.
+\item Hot blob, $\Qi = 1$\,keV, lake depth $d = 6.8\,\mu$m, walls $a=1$,
+$T_0 = 0.7\Tc$ (FLD): point deposit $\Rn = 2.5\,\mu$m, $\tmax = 56$\,ns,
+$\tend = 100$\,ns; deposit spread across the depth $\Rn = 2.2\,\mu$m,
+$\tmax = 54$\,ns, $\tend = 95$\,ns.  At $T_0 = 0.9\Tc$ the point-deposit
+values are $3.8\,\mu$m, $82$\,ns, $161$\,ns.
+\item KZ freeze-out: with $\tq\sim10^2$\,ns,
+$1 - \TKZ/\Tc = (\tau_0/\tq)^{1/2}\approx 0.1$, reached
+$\hat t = (\tau_0\tq)^{1/2}\approx 10$\,ns after the region passes $\Tc$.
+\end{itemize}
+Internal ordering (KZ) is therefore faster than invasion by a front, and both
+are comparable to, but shorter than, the cooling time of a 1 keV blob.
+
+\section{Which heat capacity}
+
+The heat capacity depends on the stage of the evolution:
+\begin{enumerate}
+\item \emph{Above $\Tc$:} $C_N$.
+\item \emph{Heating of the background below $\Tc$ (expansion):} the heating
+time ($\sim\tmax$) is long compared with $\tau_0/(1-t)$ except within
+$\sim(\tau_0/\tmax)^{1/2}\approx 0.1$ of $\Tc$, so the gap follows the
+temperature and the equilibrium $C_V^\phi = C_N + \De C_V^\phi$ applies.
+The cost of driving the background normal includes the condensation energy.
+\item \emph{Cooling through $\Tc$ (collapse):} the gap lags.  The region cools
+with $C_N$ to about $\TKZ$, then the gap grows over a few $\tau_0/(1-t)$,
+releasing $\ep_\phi(\TKZ)C_N(\Tc)\Tc$ per unit volume, which reheats it
+(Eq.~\eqref{e:tf}: from $0.9\Tc$ to $0.96\Tc$ if no heat were lost).
+Thereafter the gap tracks the temperature and $C_V^\phi$ applies.
+\end{enumerate}
+The cycle is asymmetric: heating pays the condensation energy as it goes;
+cooling defers it.  The deferred release slows the quench just after
+freeze-out, which feeds back on the KZ estimates of $\TKZ$ and $\xiKZ$ in
+the KZ note.  The coupled equations \eqref{e:energy}--\eqref{e:tdgl}
+contain all three stages and the feedback.
+
+\section{Caveats and extensions}
+
+\begin{itemize}
+\item GL is used for the condensate; it is quantitative near $\Tc$ and, by
+Table~\ref{t:reheat}, adequate for the reheating down to $0.7\Tc$, but it
+overestimates the condensation energy at a given $T_0$ further from $\Tc$.
+\item The conductivity is taken as normal.  With a gap, only quasiparticles
+above the gap carry heat; with a fixed (wall-limited) mean free path
+$\ka_\text{s}/\ka_N$ is $0.74$--$0.95$ for $0.7 < t < 0.9$ (BCS), and
+Andreev reflection at the edge of the normal region is a $\lesssim10\%$
+effect at these temperatures.
+\item A real scalar $\De$ describes only the amplitude of one phase.  The
+A/B competition, domain walls and vortices of the KZ--percolation picture
+need the full order parameter; the energy bookkeeping of
+Eqs.~\eqref{e:ec}--\eqref{e:energy} carries over with $\ec$ built from the
+full quartic invariants.
+\item Leggett's criticisms apply to the assumption of a local temperature
+during the first stages; the FLD flux is the minimal concession to
+non-local transport.
+\item A radially symmetric implementation (column or sphere) captures the
+energy budget, the reheating and the front, but not the KZ domain structure,
+for which a 3D lattice with noise is needed.  The radial grid must resolve
+$\xiGL(T)\gtrsim 26$\,nm where the gap is forming, i.e.\ $\sim10^3$ points per
+$\mu$m-sized blob, and the time step must resolve $\tau_0$.
+\end{itemize}
+
+\end{document}

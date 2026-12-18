@@ -1,0 +1,1184 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Flux-Limited Diffusion in a Fermi Liquid:\\ Hot Spots in a Superfluid Background}
+\date{}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.6}
+\graphicspath{{figures/}}
+\begin{document}
+\maketitle
+\sloppy
+
+\section{Introduction}
+
+A localised energy deposit of $10\,$eV--$10\,$keV in superfluid $^3$He
+creates a region that is driven normal ($T>T_c$), expands while the heat
+spreads, and then collapses as the superfluid returns. We model the heat
+transport by flux-limited diffusion (FLD) of Fermi-liquid quasiparticles,
+which interpolates between diffusion, where the mean free path is short
+compared with the temperature gradients, and free streaming, where it is
+long. The case of interest is a slab of $^3$He of thickness
+$d = 6.8\,\mu$m at $5.5\,$bar.
+
+The simplest model treats the whole liquid, including the background at
+$T_{\rm bg}<T_c$, as a normal Fermi liquid with $C_V\propto T$ and
+$\kappa\propto1/T$. The background is in fact superfluid, and heating it to
+$T_c$ costs the condensation energy as well as the quasiparticle energy.
+This note gives the background the equilibrium energy density of superfluid
+$^3$He-B, in Ginzburg--Landau (GL) and BCS forms, and compares the results
+with the Fermi-liquid background. The gap is assumed to follow the
+temperature instantaneously (the equilibrium limit), and heat is carried by
+quasiparticles with the normal conductivity throughout.
+
+Section~\ref{sec:model} sets out the transport model, section~\ref{sec:eos}
+the equations of state, section~\ref{sec:results} the results, and
+section~\ref{sec:caveats} the limitations.
+
+\section{Transport model}
+\label{sec:model}
+
+\subsection{Fermi-liquid input}
+
+Above $T_c$, and for $T_c\lesssim T\lesssim30\,$mK, we use the
+leading Fermi-liquid forms of the volumetric heat capacity and thermal
+conductivity,
+\begin{equation}
+  C_N = C_{Vc}\frac{T}{T_c},\qquad \kappa = \kappa_c\frac{T_c}{T}.
+\end{equation}
+We write $t = T/T_c$ and use the dimensionless energy density
+$q = u/(C_{Vc}T_c)$, where $u$ is measured from the normal liquid at $T = 0$.
+In the normal phase
+\begin{equation}
+  q_N(t) = \tfrac12 t^2,
+\end{equation}
+so $q = 1/2$ at $T_c$. Kinetic theory, $\kappa = C_Vv_F\ell/3$, gives the
+mean free path $\ell = \ell_c/t^2 = \ell_c/2q_N$, where $\ell_c$ is its value at
+$T_c$, and the diffusivity at $T_c$ is $D_c = \kappa_c/C_{Vc} = v_F\ell_c/3$.
+
+The values at $5.5\,$bar (Greywall 1983--86) are listed in
+table~\ref{tab:phys}. The time unit $\ell_c^2/D_c = 0.386\,\mu$s and the
+energy unit $C_{Vc}T_c\ell_c^3 = 3.19\,$keV follow from them.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+mean free path at $T_c$ & $\ell_c$ & $6.49\,\mu$m \\
+critical temperature & $T_c$ & $1.52\,$mK \\
+heat capacity at $T_c$ & $C_{Vc}$ & $1230\,$J\,K$^{-1}$m$^{-3}$ \\
+Fermi velocity & $v_F$ & $50.4\,$m\,s$^{-1}$ \\
+diffusivity at $T_c$ & $D_c = v_F\ell_c/3$ & $1.09\times10^{-4}\,$m$^2$s$^{-1}$ \\
+\bottomrule
+\end{tabular}
+\caption{Properties of $^3$He at $5.5\,$bar.}
+\label{tab:phys}
+\end{table}
+
+\subsection{Flux-limited diffusion}
+
+Energy conservation reads $\partial_t q = -\nabla\cdot\mathbf{F}$, with the
+Levermore--Pomraning flux (Astrophys.\ J.\ \textbf{248}, 321 (1981))
+\begin{equation}
+  \mathbf{F} = -\lambda(R)\,v_F\ell\,\nabla q_N,\qquad
+  R = \frac{\ell\,|\nabla q_N|}{q_N},\qquad
+  \lambda(R) = \frac{1}{R}\left(\coth R - \frac1R\right).
+  \label{eq:fld}
+\end{equation}
+Here $\mathbf{F}$ is in units of $C_{Vc}T_c$ times a velocity, and $q_N$ is
+the quasiparticle energy density. For $R\to0$, $\lambda\to1/3$ and
+$\mathbf{F}\to-\kappa\nabla T$ (diffusion). For $R\to\infty$,
+$|\mathbf{F}|\to v_Fq_N$ (free streaming). In the normal phase $q_N = q$;
+below $T_c$ the two differ (section~\ref{sec:transport-sf}).
+
+\subsection{Walls}
+
+In a slab with diffusely scattering faces, quasiparticles also scatter off
+the walls. We combine the rates,
+\begin{equation}
+  \frac{1}{\ell_{\rm eff}} = \frac{1}{\ell} + \frac{1}{a\,d},
+\end{equation}
+with $a$ of order one; $a = 1$ and $a = 2$ bracket the uncertainty. Most
+results are shown for $a = 1$. The faces are assumed to pass no heat.
+
+\subsection{Geometries and energy parameters}
+
+For deposits of $10\,$eV--$10\,$keV in the $6.8\,\mu$m slab the normal
+region is comparable with or smaller than $d$, so two limiting geometries
+are considered, both with $\ell_{\rm eff}$:
+\begin{itemize}
+  \item \emph{sphere}: a point-like deposit well inside the slab, spherical
+        spreading, energy parameter
+        $\Delta Q_0 = \Delta E/(C_{Vc}T_c\ell_c^3)$
+        ($\Delta Q_0 = 1\leftrightarrow3.19\,$keV). This is self-consistent
+        while the normal region stays inside the slab, $R_{\max}<d/2$.
+  \item \emph{column}: the energy is spread uniformly across the thickness
+        (for example, a track crossing the slab), cylindrical spreading in the
+        plane, energy parameter $\Delta Q_2 = \Delta E/(C_{Vc}T_c\ell_c^2d)$
+        ($\Delta Q_2 = 1\leftrightarrow3.34\,$keV).
+\end{itemize}
+A point deposit evolves as the sphere until the normal region reaches the
+faces, and then towards the column, so the two bracket the real behaviour.
+
+\subsection{Initial condition and measured quantities}
+
+The deposit is a Gaussian excess of energy density on the uniform background,
+\begin{equation}
+  q(r,0) = q_{\rm bg} + (q_{\rm pk}-q_{\rm bg})\,e^{-r^2/r_0^2},\qquad
+  q_{\rm pk} = \tfrac12 T_{\rm pk}^2/T_c^2,\qquad q_{\rm bg} = q(T_{\rm bg}),
+\end{equation}
+with peak temperature $T_{\rm pk} = 10\,T_c$ ($30\,T_c$ in
+section~\ref{sec:tpeak}). The width $r_0$ is fixed by
+the deposited energy,
+$\Delta E = \pi^{3/2}(q_{\rm pk}-q_{\rm bg})r_0^3\,C_{Vc}T_c$ (sphere) or
+$\pi(q_{\rm pk}-q_{\rm bg})r_0^2d\,C_{Vc}T_c$ (column). With a superfluid
+background $q_{\rm bg}$ is lower, so at fixed $\Delta E$ the width $r_0$ is
+slightly smaller ($0.2$--$0.4\%$, since $q_{\rm pk}\gg q_c - q_{\rm bg}$).
+The background temperatures are $T_{\rm bg} = 0.7$, $0.8$ and $0.9\,T_c$.
+
+The normal region is $T>T_c$. Its outer radius $R_{\rm n}(t)$ reaches a
+maximum $R_{\max}$ at time $t_{\max}$, and the region disappears at
+$t_{\rm life}$.
+
+\subsection{Numerical method}
+
+Equation~\eqref{eq:fld} is solved by conservative finite volumes on
+spherical shells or cylindrical annuli. The cells are uniform out to
+beyond the largest possible normal radius and grow geometrically outside it.
+The box is large enough that the deposited energy, spread through it, would
+not warm the background appreciably. The flux vanishes at the centre and at
+the outer boundary, and the equations are integrated with an implicit BDF
+method. Energy is conserved to $10^{-10}$ or better in all runs.
+
+\section{Equation of state below $T_c$}
+\label{sec:eos}
+
+\subsection{Energy density of the superfluid}
+
+In equilibrium below $T_c$
+\begin{equation}
+  q_s(t) = \tfrac12 t^2 - \epsilon(t),
+\end{equation}
+where $\epsilon(t)\ge0$ is the condensation energy in units of
+$C_{Vc}T_c$, with $\epsilon(1) = 0$. Three models are used
+(\texttt{superfluid\_eos.py}).
+
+\paragraph{GL.} The GL free energy density of phase B is
+$f = f_N(T) + \alpha(T)\Delta^2 + \beta(T)\Delta^4$, with
+$\alpha = (t-1)N_F/3$, $\beta = \beta_0\,b(t)$, $b(t) = b_{\rm wc} + b_{\rm sc}t$
+and $b_{\rm wc} = 5/3$. Here $N_F$ is the single-spin density of states,
+so $C_{Vc} = (2\pi^2/3)N_Fk_B^2T_c$. Since $\alpha$ and $\beta$ are linear in
+$T$, the energy density at fixed gap, $u = f - T\partial_Tf|_\Delta$, is the
+normal energy plus a temperature-independent condensate term
+$-(N_F/3)\Delta^2 + \beta_0b_{\rm wc}\Delta^4$. Evaluating it at the
+equilibrium gap $\Delta^2 = -\alpha/2\beta$ gives
+\begin{equation}
+  \epsilon_{\rm GL}(t) = r(t)\,(1-t)\left[1 - \frac{b_{\rm wc}}{2b(t)}(1-t)\right],
+  \qquad r(t) = \frac{20}{7\zeta(3)\,b(t)}.
+\end{equation}
+We use weak coupling ($b_{\rm sc} = 0$, \texttt{gl\_wc}) and the
+Wiman--Sauls strong-coupling correction $b_{\rm sc} = -0.169$ at $5.5\,$bar
+(\texttt{gl\_sc}). The jump $\Delta C/C_N$ at $T_c$ is $r(1) = 1.426$ and
+$1.587$ respectively.
+
+\paragraph{BCS.} Weak-coupling BCS theory with the isotropic B-phase gap
+(\texttt{bcs}), energies in units of $k_BT_c$. The gap $\Delta(t)$ solves
+\begin{equation}
+  \int_0^\infty d\xi\left[\frac{\tanh(E/2t)}{E} - \frac{\tanh(\xi/2)}{\xi}\right] = 0,
+  \qquad E = \sqrt{\xi^2+\Delta^2}.
+\end{equation}
+The entropy per unit volume, in units of $C_{Vc}$, is
+\begin{equation}
+  s(t) = \frac{6}{\pi^2}\int_0^\infty d\xi\,
+  \bigl[-f\ln f - (1-f)\ln(1-f)\bigr],\qquad f = \frac{1}{e^{E/t}+1},
+\end{equation}
+which gives $s = t$ in the normal phase. Integrating $dq = t\,ds$ down from
+$T_c$,
+\begin{equation}
+  q_s(t) = t\,s(t) - \tfrac12 + \int_t^1 s(t')\,dt'.
+\end{equation}
+$q_s$ is tabulated once on $0.2\le t\le1$ (500 points) and interpolated by
+cubic splines in both directions.
+
+\paragraph{Checks and comparison.} BCS gives the standard values
+$\Delta(0) = 1.764$, $C_s/C_N = 2.43$ just below $T_c$, and condensation
+energy $q_s(0) = -0.236$, i.e.\ $N_F\Delta(0)^2/2$. GL is accurate near $T_c$
+but overestimates the condensation energy further down. It predicts
+$q_s(0)\approx-0.71$, and its heat capacity stays far above the BCS value at
+low $t$ (figure~\ref{fig:eos}, table~\ref{tab:eos}).
+
+For the hot spot the relevant quantity is the energy needed to heat the
+background to $T_c$, $q_c - q_{\rm bg}$ with $q_c = 1/2$. Relative to the
+Fermi liquid it is:
+\begin{itemize}
+  \item $2.43$ for GL weak coupling, at all $T_{\rm bg}$;
+  \item $2.51$--$2.56$ for GL strong coupling;
+  \item $2.07$, $2.19$ and $2.31$ for BCS, at $T_{\rm bg} = 0.7$, $0.8$ and $0.9\,T_c$.
+\end{itemize}
+
+Table~\ref{tab:eos} also lists the temperature $t_f$ reached when a region
+that has cooled to $t$ while still normal orders at fixed energy,
+$q_s(t_f) = t^2/2$. This is the reheating that a delayed formation of the
+gap would cause (section~\ref{sec:caveats}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c ccc ccc}
+\toprule
+ & \multicolumn{3}{c}{$\epsilon(t)$} & \multicolumn{3}{c}{$t_f$} \\
+$t$ & GL wc & GL sc & BCS & GL wc & GL sc & BCS \\
+\midrule
+0.6 & 0.456 & 0.478 & 0.302 & 0.858 & 0.866 & 0.845 \\
+0.7 & 0.364 & 0.386 & 0.272 & 0.889 & 0.895 & 0.881 \\
+0.8 & 0.257 & 0.277 & 0.214 & 0.923 & 0.927 & 0.920 \\
+0.9 & 0.135 & 0.148 & 0.124 & 0.960 & 0.962 & 0.959 \\
+\bottomrule
+\end{tabular}
+\caption{Condensation energy $\epsilon(t)$ in units of $C_{Vc}T_c$, and the
+temperature $t_f$ reached when a normal region supercooled to $t$ orders at
+fixed energy.}
+\label{tab:eos}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_sf_eos.png}
+\caption{Energy density $q(t)$ and heat capacity $C_V/C_{Vc} = dq/dt$ for the
+Fermi liquid and the three superfluid models.}
+\label{fig:eos}
+\end{figure}
+
+\subsection{Transport in the superfluid}
+\label{sec:transport-sf}
+
+Below $T_c$ heat is still carried by quasiparticles. We keep the normal
+conductivity and mean free path. The conserved quantity is the total energy
+$q$, including the condensate, while the flux \eqref{eq:fld} is driven by the
+quasiparticle energy
+\begin{equation}
+  q_N = \tfrac12\,t(q)^2,
+\end{equation}
+where $t(q)$ is the inverse of the equation of state. Above $T_c$,
+$q_N = q$ and nothing changes. Below $T_c$ the diffusive flux is still
+$-\kappa_N\nabla T$, but the heat capacity is $C_s>C_N$, so the diffusivity
+$\kappa_N/C_s$ is lower, by a factor $2.4$--$2.6$ just below $T_c$.
+
+The equation of state has a kink at $q = 1/2$, where $C_V$ jumps. This
+slows the implicit solver by about an order of magnitude but causes no other
+difficulty.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Fermi-liquid reference}
+
+Table~\ref{tab:abs} gives the absolute sizes and lifetimes for the
+Fermi-liquid background, with the BCS values for comparison.
+Below $\sim100\,$eV the transport is nearly ballistic, with lifetimes of a
+few $R_{\max}/v_F$. Above $\sim1\,$keV it is close to diffusive
+(section~\ref{sec:fld-diff}).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ll ccc ccc}
+\toprule
+ & & \multicolumn{3}{c}{$R_{\max}$ [$\mu$m]} & \multicolumn{3}{c}{$t_{\rm life}$ [ns]}\\
+geometry & $\Delta E$ & $0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$ & $0.7\,T_c$ & $0.8\,T_c$ & $0.9\,T_c$\\
+\midrule
+column & 10 eV  & 0.25 (0.20) & 0.25 (0.21) & 0.31 (0.25) & 4.9 (4.9) & 4.9 (4.9) & 5.2 (5.0)\\
+       & 100 eV & 0.71 (0.61) & 0.80 (0.66) & 1.16 (0.88) & 17.7 (17.5) & 19.3 (18.1) & 26.9 (22.1)\\
+       & 1 keV  & 2.19 (1.77) & 2.67 (2.07) & 3.80 (2.88) & 95 (82) & 123 (98) & 213 (155)\\
+       & 10 keV & 6.96 (5.53) & 8.51 (6.59) & 12.1 (9.15) & 801 (630) & 1110 (824) & 2030 (1430)\\
+\midrule
+sphere & 10 eV  & 0.60 (0.57) & 0.61 (0.58) & 0.73 (0.65) & 11.3 (11.6) & 11.5 (11.7) & 12.6 (12.4)\\
+       & 100 eV & 1.20 (1.13) & 1.32 (1.18) & 1.71 (1.46) & 30.2 (30.6) & 32.7 (32.1) & 41.2 (38.1)\\
+       & 1 keV  & 2.53 (2.27) & 2.92 (2.54) & 3.79 (3.22) & 100 (97) & 117 (109) & 161 (145)\\
+       & 10 keV & 5.46 (4.82) & 6.35 (5.49) & 8.24 (6.99) & 404 (379) & 494 (449) & 715 (632)\\
+\bottomrule
+\end{tabular}
+\caption{Maximum radius and lifetime of the normal region, Fermi-liquid
+background, with BCS superfluid background in brackets. $d = 6.8\,\mu$m,
+walls $a = 1$, $T_{\rm pk} = 10\,T_c$, FLD. Columns: $T_{\rm bg}$. The sphere
+is self-consistent only for $R_{\max}<d/2 = 3.4\,\mu$m.}
+\label{tab:abs}
+\end{table}
+
+\subsection{Normal-region size and lifetime}
+
+Figure~\ref{fig:ratio} and table~\ref{tab:ratio} compare the superfluid
+background with the Fermi-liquid background over the whole energy range.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll cccc cccc}
+\toprule
+ & & \multicolumn{4}{c}{$R_{\max}/R_{\max}^{\rm FL}$} & \multicolumn{4}{c}{$t_{\rm life}/t_{\rm life}^{\rm FL}$} \\
+geometry & $T_{\rm bg}$ & 10 eV & 100 eV & 1 keV & 10 keV & 10 eV & 100 eV & 1 keV & 10 keV \\
+\midrule
+sphere & 0.7 & 0.95 & 0.94 & 0.90 & 0.88 & 1.03 & 1.01 & 0.97 & 0.94 \\
+       &     & (0.92) & (0.93) & (0.87) & (0.85) & (1.04) & (1.01) & (0.94) & (0.89) \\
+       & 0.9 & 0.88 & 0.86 & 0.85 & 0.85 & 0.98 & 0.92 & 0.90 & 0.88 \\
+       &     & (0.87) & (0.84) & (0.83) & (0.83) & (0.97) & (0.91) & (0.88) & (0.86) \\
+\midrule
+column & 0.7 & 0.81 & 0.86 & 0.81 & 0.80 & 1.02 & 0.99 & 0.86 & 0.79 \\
+       &     & (0.77) & (0.83) & (0.77) & (0.74) & (1.02) & (0.98) & (0.82) & (0.71) \\
+       & 0.9 & 0.81 & 0.76 & 0.76 & 0.76 & 0.97 & 0.82 & 0.73 & 0.70 \\
+       &     & (0.79) & (0.73) & (0.73) & (0.73) & (0.96) & (0.81) & (0.69) & (0.67) \\
+\bottomrule
+\end{tabular}
+\caption{Superfluid background relative to the Fermi-liquid background (FL):
+BCS, with GL strong coupling in brackets. FLD, walls $a = 1$,
+$T_{\rm pk} = 10\,T_c$. The full table, including $T_{\rm bg} = 0.8\,T_c$,
+$a = 2$ and $t_{\max}$, is in \texttt{fld\_d68\_sf\_compare.txt}.}
+\label{tab:ratio}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_sf_compare_ratio.png}
+\caption{$R_{\max}$, $t_{\max}$ and $t_{\rm life}$ with a superfluid background,
+relative to the Fermi-liquid background, for BCS (solid) and GL strong
+coupling (dash-dotted); walls $a = 1$. The steps in the time ratios come
+from the $\sim1.5\%$ resolution of the output times.}
+\label{fig:ratio}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_sf_compare_rmax_a1.png}
+\caption{$R_{\max}$ against $\Delta E$ for all equations of state, walls
+$a = 1$. Dotted: $d/2$ (sphere), $d$ (column).}
+\label{fig:rmax}
+\end{figure}
+
+\begin{itemize}
+  \item \emph{The normal region is smaller}, by $4$--$17\%$ for a point
+        deposit and $14$--$27\%$ for a column, across the whole range and for
+        all three background temperatures (figure~\ref{fig:rmax}). In the
+        diffusive range ($\gtrsim1\,$keV) the ratio is close to constant in
+        energy: $0.85$--$0.90$ (sphere) and $0.76$--$0.81$ (column) with BCS.
+  \item \emph{Lifetimes are shorter at high energy, unchanged at low energy.}
+        At $10\,$keV $t_{\rm life}$ falls by $6$--$14\%$ (sphere) and
+        $21$--$33\%$ (column). Below $\sim100\,$eV, where the edge
+        free-streams, $t_{\rm life}$ is unchanged to within a few per cent,
+        and $t_{\max}$ is even $3$--$11\%$ longer at $T_{\rm bg} = 0.7$--$0.8\,T_c$.
+  \item \emph{The choice of model is a small effect.} GL strong coupling
+        gives $R_{\max}$ $1$--$7\%$ below BCS and times up to $9\%$ shorter,
+        in line with its larger condensation energy. GL weak and strong
+        coupling differ by about $1\%$. Changing the walls from $a = 1$ to
+        $a = 2$ changes the ratios by a few per cent at most.
+  \item \emph{The reduction is weaker than the energy cost suggests.} If the
+        normal region kept the same share of the deposited energy, a $2.1$--$2.6$
+        times higher cost of heating the background to $T_c$ would reduce
+        $R_{\max}$ by $(2.1$--$2.6)^{-1/3} = 0.73$--$0.78$ (sphere) and
+        $(2.1$--$2.6)^{-1/2} = 0.62$--$0.69$ (column). The actual reductions are
+        about half (sphere) to two thirds (column) as large.
+        Section~\ref{sec:partition} explains why.
+\end{itemize}
+
+\subsection{Trajectories and temperature profiles}
+
+Figure~\ref{fig:Rt} shows $R_{\rm n}(t)$ at $0.1$, $1$ and $10\,$keV for
+$T_{\rm bg} = 0.7\,T_c$ (the $0.9\,T_c$ case is in
+\texttt{fld\_d68\_sf\_Rt\_Tb0.9.png}). With the superfluid background the
+whole trajectory is scaled down, and its shape changes little. The region
+grows more slowly from the start, peaks at about the same fraction of its
+lifetime, and collapses in the same way. At $0.1\,$keV the curves meet at
+the end, since the free-streaming lifetime hardly depends on the background.
+
+Figures~\ref{fig:Tsph} and \ref{fig:Tcol} show the temperature profiles at
+$0.25$, $0.5$, $1$, $1.5$ and $2$ times the Fermi-liquid $t_{\max}$, so that
+the three backgrounds are compared at the same physical times. Three
+features stand out.
+\begin{enumerate}
+  \item \emph{The halo is narrower.} Outside the normal region the
+        temperature falls to $T_{\rm bg}$ over a shorter distance with the
+        superfluid background. Each unit volume of the halo absorbs more
+        heat for the same temperature rise, and the diffusivity there is lower.
+  \item \emph{The interior is cooler at the same time.} At $t_{\max}^{\rm FL}$
+        the central temperature of the column at $10\,$keV is $1.28\,T_c$ (BCS)
+        or $1.22\,T_c$ (GL), against $1.45\,T_c$ for the Fermi liquid. More
+        energy has gone into heating the halo through $T_c$, which now costs the
+        condensation energy.
+  \item \emph{After the normal region has gone the centre stays warmer.}
+        Once the whole profile is below $T_c$ in both cases (the latest
+        profiles at $0.1$ and $1\,$keV), the superfluid profiles are flatter
+        and the centre is $0.02$--$0.07\,T_c$ warmer than for the Fermi liquid,
+        because of the larger heat capacity and smaller diffusivity below
+        $T_c$. The superfluid cools more slowly just below $T_c$. This affects
+        the quench rate through $T_c$, which controls defect formation by the
+        Kibble--Zurek mechanism.
+\end{enumerate}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_sf_Rt_Tb0.7.png}
+\caption{Radius of the normal region against time, sphere (top) and column
+(bottom), $\Delta E = 0.1$, $1$, $10\,$keV, $T_{\rm bg} = 0.7\,T_c$, $a = 1$.}
+\label{fig:Rt}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_sf_T_sphere_Tb0.7.png}
+\caption{Temperature profiles, sphere, $T_{\rm bg} = 0.7\,T_c$, $a = 1$, at
+$0.25$--$2$ times the Fermi-liquid $t_{\max}$. Solid: Fermi liquid; dashed:
+BCS; dotted: GL strong coupling.}
+\label{fig:Tsph}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_sf_T_column_Tb0.7.png}
+\caption{As figure~\ref{fig:Tsph}, column.}
+\label{fig:Tcol}
+\end{figure}
+
+\subsection{Energy partition at maximum radius}
+\label{sec:partition}
+
+At the time of maximum radius we measure two quantities
+(table~\ref{tab:partition}):
+\begin{itemize}
+  \item $f_{\rm in}$, the fraction of the deposited energy that lies inside
+        the normal region;
+  \item $w_{\rm halo}$, the width of the warm halo, defined as the distance
+        from $R_{\max}$ to the radius where $T$ has fallen to
+        $T_{\rm bg} + 0.1(T_c - T_{\rm bg})$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll c ccc ccc}
+\toprule
+ & & & \multicolumn{3}{c}{$f_{\rm in}$} & \multicolumn{3}{c}{$w_{\rm halo}$ [$\mu$m]} \\
+geometry & $T_{\rm bg}$ & $\Delta E$ & FL & GL sc & BCS & FL & GL sc & BCS \\
+\midrule
+sphere & 0.7 & 0.1 keV & 0.47 & 0.66 & 0.60 & 1.19 & 0.55 & 0.75 \\
+       &     & 1 keV   & 0.46 & 0.56 & 0.53 & 2.65 & 1.49 & 1.86 \\
+       &     & 10 keV  & 0.46 & 0.53 & 0.51 & 5.67 & 3.43 & 4.15 \\
+       & 0.9 & 1 keV   & 0.51 & 0.57 & 0.56 & 3.05 & 1.80 & 1.94 \\
+column & 0.7 & 0.1 keV & 0.53 & 0.69 & 0.65 & 0.93 & 0.42 & 0.58 \\
+       &     & 1 keV   & 0.54 & 0.66 & 0.61 & 2.76 & 1.29 & 1.73 \\
+       &     & 10 keV  & 0.54 & 0.61 & 0.59 & 8.50 & 4.42 & 5.55 \\
+       & 0.9 & 1 keV   & 0.59 & 0.66 & 0.65 & 3.69 & 1.82 & 2.01 \\
+\bottomrule
+\end{tabular}
+\caption{Fraction of the deposited energy inside the normal region at
+$t_{\max}$, and width of the warm halo. FL: Fermi liquid. Walls $a = 1$.
+All cases are in \texttt{fld\_d68\_sf\_profiles.txt}.}
+\label{tab:partition}
+\end{table}
+
+With the superfluid background the halo is $1.4$--$2.2$ times narrower, and
+the normal region holds a larger share of the energy: $f_{\rm in}$ rises
+from $0.46$--$0.59$ to $0.51$--$0.69$. The background is a poorer sink for
+the energy. It absorbs more per unit volume, but it conducts the heat away
+more slowly, so less of it is reached. The two effects partly cancel, which
+is why $R_{\max}$ falls by much less than the naive estimate
+$(\text{cost})^{-1/D}$, with $D = 3$ (sphere) or $2$ (column). The effect on
+$f_{\rm in}$ is largest at low energy and at $T_{\rm bg} = 0.7\,T_c$, where
+the difference in heat capacity is largest. It is also larger for GL, whose
+condensation energy is larger.
+
+\subsection{Peak temperature of the deposit}
+\label{sec:tpeak}
+
+The peak temperature of the deposit is not known, and at fixed $\Delta E$
+it sets the initial width: $r_0\propto(q_{\rm pk}-q_{\rm bg})^{-1/3}$ for the
+sphere and $\propto(q_{\rm pk}-q_{\rm bg})^{-1/2}$ for the column. Raising
+$T_{\rm pk}$ from $10$ to $30\,T_c$ makes the deposit $2.1$ (sphere) or $3$
+(column) times narrower, with nine times the central energy density. The
+scans were repeated with $T_{\rm pk} = 30\,T_c$ for the Fermi-liquid and
+GL strong-coupling backgrounds, walls $a = 1$
+(table~\ref{tab:tpeak}, figure~\ref{fig:tpeak}).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll cc cc cc}
+\toprule
+ & & \multicolumn{2}{c}{$R_{\max}$} & \multicolumn{2}{c}{$t_{\max}$} & \multicolumn{2}{c}{$t_{\rm life}$}\\
+geometry & $T_{\rm bg}$ & 100 eV & 10 keV & 100 eV & 10 keV & 100 eV & 10 keV\\
+\midrule
+sphere & 0.7 & 0.98 (0.96) & 0.94 (0.93) & 1.42 (1.41) & 1.63 (1.53) & 1.28 (1.25) & 1.32 (1.25)\\
+       & 0.9 & 0.98 (0.98) & 0.98 (0.98) & 1.35 (1.33) & 1.39 (1.31) & 1.21 (1.17) & 1.18 (1.12)\\
+\midrule
+column & 0.7 & 1.00 (1.00) & 1.00 (1.00) & 1.18 (1.16) & 1.18 (1.13) & 1.14 (1.12) & 1.09 (1.06)\\
+       & 0.9 & 1.00 (1.00) & 1.00 (1.00) & 1.14 (1.13) & 1.09 (1.05) & 1.09 (1.07) & 1.04 (1.02)\\
+\bottomrule
+\end{tabular}
+\caption{Ratios of the values for $T_{\rm pk} = 30\,T_c$ to those for
+$T_{\rm pk} = 10\,T_c$: GL strong-coupling background, with the Fermi-liquid
+background in brackets. FLD, walls $a = 1$. All cases, including
+$T_{\rm bg} = 0.8\,T_c$ and the absolute values, are in
+\texttt{fld\_d68\_tpeak\_compare.txt}. The time ratios are uncertain by
+about $\pm3\%$ from the resolution of the output times.}
+\label{tab:tpeak}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_tpeak_ratio.png}
+\caption{Ratios $T_{\rm pk} = 30\,T_c$ to $T_{\rm pk} = 10\,T_c$ of
+$R_{\max}$, $t_{\max}$ and $t_{\rm life}$ against $\Delta E$, for the
+Fermi-liquid (black) and GL strong-coupling (orange) backgrounds, walls
+$a = 1$. Note the different vertical scales.}
+\label{fig:tpeak}
+\end{figure}
+
+\begin{itemize}
+  \item \emph{Size.} For the column $R_{\max}$ changes by less than $0.5\%$:
+        it is fixed by the deposited energy alone. For the sphere it is
+        $2$--$7\%$ smaller at $30\,T_c$ above $100\,$eV, most at
+        $T_{\rm bg} = 0.7\,T_c$ and high energy, and less than $1\%$
+        different at $10\,$eV.
+  \item \emph{Times.} The hotter deposit lives longer: $t_{\max}$ is
+        $30$--$63\%$ later for the sphere and $5$--$19\%$ for the column, and
+        $t_{\rm life}$ is $12$--$32\%$ and $2$--$15\%$ longer. In the Fermi
+        liquid the diffusivity $\kappa/C_V$ falls as $T^{-2}$, so a hotter
+        core releases its energy more slowly and keeps feeding the edge.
+  \item \emph{Superfluid against Fermi liquid.} The ratio
+        $R_{\max}/R_{\max}^{\rm FL}$ is the same at both peak temperatures to
+        within $2\%$ (for example $0.85$ for the sphere at $0.7\,T_c$ and
+        $10\,$keV). The ratio $t_{\rm life}/t_{\rm life}^{\rm FL}$ is
+        $1$--$5\%$ larger at $30\,T_c$, so the shortening of the lifetime by
+        the superfluid is slightly smaller (sphere, $0.7\,T_c$, $10\,$keV:
+        $0.89\to0.94$).
+  \item \emph{Collapse.} The extra time is spent before $t_{\max}$: the
+        collapse time $t_{\rm life}-t_{\max}$ changes by at most $10\%$ for the
+        sphere and $2\%$ for the column (figures~\ref{fig:tpeak-Rt} and \ref{fig:tpeak-Rt-col}).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fld_d68_tpeak_Rt_sphere.png}
+\caption{Sphere: normal radius against $t-t_{\max}$ for $T_{\rm pk} = 10\,T_c$
+(solid) and $30\,T_c$ (dashed), Fermi-liquid (black) and GL strong-coupling
+(orange) backgrounds, $\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$, walls
+$a = 1$. Circles mark $t_{\rm life}$. The hotter deposit reaches $t_{\max}$
+$28$--$30\,$ns later but collapses in almost the same time. Dotted: the
+ordinary heat equation (constant heat capacity and diffusivity) with the same
+$R_{\max}$ and collapse time as the $10\,T_c$ run, with its heat content for
+heat capacity $C_{Vc}$. From \texttt{fld\_d68\_tpeak\_Rt.py}.}
+\label{fig:tpeak-Rt}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fld_d68_tpeak_Rt_column.png}
+\caption{As figure~\ref{fig:tpeak-Rt}, for the column. The hotter deposit
+reaches $t_{\max}$ $8$--$9\,$ns later, and the curves after $t_{\max}$ coincide.}
+\label{fig:tpeak-Rt-col}
+\end{figure}
+
+The conclusions of the previous sections therefore do not depend on
+$T_{\rm pk}$. The peak temperature adds an uncertainty of $5$--$30\%$ to the
+times, and a few per cent to the size of a point deposit.
+
+\subsection{Approximate formula for \texorpdfstring{$R_{\max}$}{R\_max}}
+\label{sec:formula}
+
+Let $\Delta u = C_{Vc}T_c\,\Delta q$, with $\Delta q = q(T_c) - q(T_{\rm bg})$,
+be the energy per unit volume needed to heat the background to $T_c$. For
+the Fermi liquid $\Delta q = (1-t_{\rm bg}^2)/2$. For the superfluid it also
+includes the condensation energy. Define $R_E$ as the radius of the region
+that the deposit could heat to $T_c$:
+\begin{equation}
+  \Delta E = \tfrac{4\pi}{3}R_E^3\,\Delta u \quad\text{(sphere)},\qquad
+  \Delta E = \pi R_E^2 d\,\Delta u \quad\text{(column)}.
+\end{equation}
+With $C_{Vc}T_c = 11.7\,{\rm eV}\,\mu{\rm m}^{-3}$ and $d = 6.8\,\mu$m,
+\begin{equation}
+  R_E = 2.74\,\mu{\rm m}\left(\frac{\Delta E}{1\,{\rm keV}}\,
+        \frac{1}{\Delta q}\right)^{1/3}\ \text{(sphere)},\qquad
+  R_E = 2.00\,\mu{\rm m}\left(\frac{\Delta E}{1\,{\rm keV}}\,
+        \frac{1}{\Delta q}\right)^{1/2}\ \text{(column)}.
+\end{equation}
+The computed maximum radius is a nearly constant fraction of this,
+\begin{equation}
+  R_{\max} \simeq \xi\,R_E \equiv A\left(\frac{\Delta E}{1\,{\rm keV}}\right)^{1/D},
+  \qquad D = 3\ \text{(sphere)},\ 2\ \text{(column)},
+  \label{eq:rmax-formula}
+\end{equation}
+with $\xi$ and $A$ in table~\ref{tab:formula}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll c cc cc}
+\toprule
+ & & & \multicolumn{2}{c}{sphere} & \multicolumn{2}{c}{column}\\
+background & $T_{\rm bg}$ & $\Delta q$ & $\xi$ & $A$ [$\mu$m] & $\xi$ & $A$ [$\mu$m]\\
+\midrule
+Fermi liquid & 0.7 & 0.255 & 0.59 & 2.53 & 0.55 & 2.20\\
+             & 0.8 & 0.180 & 0.61 & 2.95 & 0.57 & 2.69\\
+             & 0.9 & 0.095 & 0.64 & 3.82 & 0.59 & 3.82\\
+\midrule
+GL strong coupling & 0.7 & 0.641 & 0.68 & 2.14 & 0.65 & 1.62\\
+                   & 0.8 & 0.457 & 0.69 & 2.46 & 0.66 & 1.97\\
+                   & 0.9 & 0.243 & 0.72 & 3.17 & 0.69 & 2.78\\
+\midrule
+BCS & 0.7 & 0.527 & 0.66 & 2.24 & 0.63 & 1.75\\
+    & 0.8 & 0.394 & 0.68 & 2.55 & 0.65 & 2.08\\
+    & 0.9 & 0.219 & 0.72 & 3.25 & 0.68 & 2.89\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the formula~\eqref{eq:rmax-formula} for $R_{\max}$,
+fitted at $\Delta E = 10\,$keV. Walls $a = 1$, $T_{\rm pk} = 10\,T_c$, FLD.
+The sphere applies only while $R_{\max}<d/2 = 3.4\,\mu$m, that is up to
+$\Delta E\approx(3.4\,\mu{\rm m}/A)^3 = 0.7$--$4\,$keV. All cases, including
+$a = 2$ and $T_{\rm pk} = 30\,T_c$, are in \texttt{fld\_d68\_rmax\_formula.txt}.}
+\label{tab:formula}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Accuracy.} Above $100\,$eV, $\xi$ varies with energy by less
+        than $7\%$, except for the superfluid at $T_{\rm bg} = 0.7\,T_c$, where
+        it rises by up to $14\%$ towards $100\,$eV. At $10\,$eV it is off by
+        up to $20\%$, high for $T_{\rm bg} = 0.7\,T_c$ and low for
+        $0.9\,T_c$. There the initial size of the deposit and the
+        near-ballistic transport matter (section~\ref{sec:caveats}).
+  \item \emph{A single number.} $\xi\simeq0.59$ for the Fermi-liquid
+        background and $\xi\simeq0.69$ for either superfluid background
+        reproduce all the $a = 1$, $T_{\rm pk} = 10\,T_c$ runs, both
+        geometries, from $100\,$eV to $10\,$keV, to within $10\%$.
+  \item \emph{Superfluid.} $\xi$ is $12$--$17\%$ larger with a superfluid
+        background. Scaling the Fermi-liquid result by
+        $(\Delta q^{\rm FL}/\Delta q)^{1/D}$ therefore overestimates the
+        reduction of $R_{\max}$, as explained in section~\ref{sec:partition}.
+  \item \emph{Other parameters.} Walls with $a = 2$ lower $\xi$ by
+        $1$--$5\%$. $T_{\rm pk} = 30\,T_c$ lowers it by $2$--$7\%$ for the
+        sphere and by less than $0.5\%$ for the column
+        (section~\ref{sec:tpeak}).
+\end{itemize}
+$\xi<1$ because at $t_{\max}$ only about half of the energy is inside the
+normal region (table~\ref{tab:partition}), and the inside is hotter than
+$T_c$.
+
+\subsubsection*{Temperature dependence, $0.7\le T_{\rm bg}\le0.99\,T_c$}
+
+To cover background temperatures up to $T_c$, the Fermi-liquid and GL
+strong-coupling scans were extended to $T_{\rm bg} = 0.85$, $0.95$, $0.97$
+and $0.99\,T_c$ ($a = 1$, $T_{\rm pk} = 10\,T_c$, $10\,$eV--$10\,$keV).
+Writing $t = T_{\rm bg}/T_c$:
+\begin{itemize}
+  \item \emph{Heating cost.} $\Delta q = (1-t^2)/2$ for the Fermi liquid.
+        For the GL strong-coupling superfluid
+        $\Delta q \simeq 2.55\,(1-t^2)/2$, within $1.5\%$ over
+        $0.7\le t\le0.99$ (the ratio rises from $2.51$ at $t = 0.7$ to $2.58$
+        at $0.99$).
+  \item \emph{Limit $t\to1$.} As $T_{\rm bg}\to T_c$, $\Delta q\to0$ and the
+        normal region becomes much larger than the deposit, while the
+        temperature excess at its edge becomes small. Transport is then
+        linear diffusion from a point source,
+        $\phi = \Phi\,(\pi w^2)^{-n/2}e^{-r^2/w^2}$ with $\phi$ and $\Phi$ as in
+        the companion note on the $T_c$ backgrounds. The contour
+        $\phi = \Delta q$ reaches its largest radius at $w^2 = 2R_{\max}^2/n$,
+        which gives
+        \begin{equation}
+          \xi_\infty = \left(\tfrac{4\pi}{3}\right)^{1/3}
+          \left(\frac{3}{2\pi e}\right)^{1/2} = 0.676\ \text{(sphere)},\qquad
+          \xi_\infty = e^{-1/2} = 0.607\ \text{(column)}.
+        \end{equation}
+        The Fermi-liquid runs at $T_{\rm bg} = 0.99\,T_c$ give $0.671$ and
+        $0.605$, independent of energy to $1\%$ above $30\,$eV.
+  \item \emph{Formula.} Below the limit, $\xi$ falls slowly as $t$
+        decreases, and a good fit over $0.1$--$10\,$keV is
+        $\xi = \xi_1(1-c\sqrt{1-t})$. Combining this with $R_E$ and
+        $\Delta q$, and writing $\Delta E$ in keV,
+        \begin{equation}
+          \boxed{\;R_{\max} = B\left(1-c\sqrt{1-t}\right)
+          \left(\frac{\Delta E}{1-t^2}\right)^{1/n},\qquad
+          n = 3\ \text{(sphere)},\ 2\ \text{(column)},\;}
+          \label{eq:rmax-t}
+        \end{equation}
+        with $B = \xi_1R_E(1\,{\rm keV},\Delta q = 1)\,(2/f)^{1/n}$, $f = 1$
+        (FL) or $2.55$ (SF). The coefficients are in table~\ref{tab:rmax-t}.
+        For the Fermi liquid $\xi_1 = \xi_\infty$ is fixed, so only $c$ is
+        fitted.
+  \item \emph{Temperature dependence.} All of it is in the last two factors.
+        The factor $(1-t^2)^{-1/n}$ is the heating cost, and it diverges as
+        $t\to1$:
+        \begin{equation}
+          R_{\max}\simeq B\left(\frac{\Delta E}{2(1-t)}\right)^{1/n}
+          \propto(1-t)^{-1/3}\ \text{(sphere)},\ (1-t)^{-1/2}\ \text{(column)}.
+        \end{equation}
+        The factor $1-c\sqrt{1-t}$ is a slowly varying correction. It goes from
+        $0.88$--$0.94$ at $t = 0.7$ to $0.98$--$0.99$ at $t = 0.99$, and it
+        tends to $1$ at $T_c$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll ccc cc}
+\toprule
+ & & & & & \multicolumn{2}{c}{max error of $R_{\max}$}\\
+\cmidrule(lr){6-7}
+geometry & bg & $B$ [$\mu$m] & $c$ & $\xi_1$ & $0.1$--$10\,$keV & $0.01$--$10\,$keV\\
+\midrule
+sphere & FL & 2.33 & 0.228 & 0.676 & 3.7\% & 11\%\\
+       & SF & 1.94 & 0.195 & 0.770 & 9.4\% & 15\%\\
+column & FL & 1.72 & 0.149 & 0.607 & 5.7\% & 23\%\\
+       & SF & 1.26 & 0.109 & 0.709 & 10.3\% & 15\%\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of equation~\eqref{eq:rmax-t}, fitted to the scans at
+$T_{\rm bg} = 0.7$, $0.8$, $0.85$, $0.9$, $0.95$, $0.97$ and $0.99\,T_c$ over
+$0.1$--$10\,$keV; the rms error is about $2\%$ in all four cases. FL: Fermi
+liquid, $\xi_1 = \xi_\infty$ fixed. SF: GL strong coupling, with
+$\Delta q\simeq2.55(1-t^2)/2$. Walls $a = 1$, $T_{\rm pk} = 10\,T_c$. From
+\texttt{fld\_d68\_rmax\_fit.py} (\texttt{fld\_d68\_rmax\_fit.txt}).}
+\label{tab:rmax-t}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_rmax_fit_R.png}
+\caption{$R_{\max}$ against $\Delta E$ for $T_{\rm bg} = 0.7$--$0.99\,T_c$:
+simulation (points) and formula~\eqref{eq:rmax-t} (lines). Grey:
+$10$--$100\,$eV, outside the fitted range. Dotted: $d/2$, above which the
+sphere is not self-consistent. Figure~\ref{fig:rmax-t} shows the same
+comparison on the expanded scale of $R_{\max}/R_E$.}
+\label{fig:rmax-t-R}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_rmax_fit.png}
+\caption{$\xi = R_{\max}/R_E$ against $\Delta E$ for $T_{\rm bg} = 0.7$--$0.99\,T_c$
+(points), with the fit~\eqref{eq:rmax-t} (dashed lines, one per $T_{\rm bg}$).
+Grey: $10$--$100\,$eV, outside the fitted range.}
+\label{fig:rmax-t}
+\end{figure}
+
+The largest errors above $100\,$eV are for the superfluid at
+$T_{\rm bg} = 0.7\,T_c$, where $\xi$ rises by $12$--$14\%$ from $10$ to $0.1\,$keV
+(figure~\ref{fig:rmax-t}). Below $100\,$eV, $R_{\max}$ is comparable with or
+smaller than $\ell_{\rm eff}$. The formula then overestimates $R_{\max}$ by up to
+$23\%$ for $T_{\rm bg} = 0.85$--$0.9\,T_c$ and underestimates it at
+$0.7\,T_c$. This is the regime where FLD is only an interpolation anyway.
+Near $T_c$ the radii become large. The sphere formula is self-consistent only
+while $R_{\max}<d/2 = 3.4\,\mu$m, that is for
+$\Delta E\lesssim(1-t^2)\,[3.4\,\mu{\rm m}/B(1-c\sqrt{1-t})]^3\,$keV. For the
+Fermi liquid this is $2.4$, $1.5$, $0.7$, $0.35$ and $0.07\,$keV at
+$t = 0.7$, $0.8$, $0.9$, $0.95$ and $0.99$, or about $6(1-t)\,$keV near $T_c$;
+for the superfluid it is about $1.6$ times more. A larger point deposit
+spreads through the thickness of the slab and should then follow the column
+formula, with the stronger divergence $(1-t)^{-1/2}$ (not tested).
+
+Figure~\ref{fig:rmax-vs-t} shows $R_{\max}$ against $t$ at fixed energy. At
+$1\,$keV the formula agrees with the simulations to within $2\%$ at all seven
+temperatures. At $0.1\,$keV it is within $4$--$6\%$ for the Fermi liquid and
+$10\%$ for the superfluid. From $t = 0.7$ to $0.99$, $R_{\max}$ at $1\,$keV
+grows by a factor of $3.4$ for the sphere and $5.5$ for the column (Fermi
+liquid). The sphere reaches $d/2$ at $1\,$keV at $t = 0.87$ (FL) and $0.92$
+(SF). The superfluid radius is smaller by a factor that is nearly independent
+of temperature: $0.82$--$0.87$ for the sphere and $0.73$--$0.77$ for the
+column at $1\,$keV. This is the factor $(1/2.55)^{1/n}$ from the larger heating
+cost, corrected by the difference in~$B$ and~$c$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_rmax_vs_t.png}
+\caption{$R_{\max}$ against $t = T_{\rm bg}/T_c$ at $\Delta E = 0.1$ (light) and
+$1\,$keV (dark), for the sphere (left) and the column (right). Points:
+simulations (filled: Fermi liquid; open: superfluid). Lines:
+formula~\eqref{eq:rmax-t} (solid: FL; dashed: SF). Dotted: $d/2$. From
+\texttt{fld\_d68\_rmax\_vs\_t.py}.}
+\label{fig:rmax-vs-t}
+\end{figure}
+
+\subsection{Collapse time}
+\label{sec:collapse}
+
+The collapse time $t_{\rm coll} = t_{\rm life} - t_{\max}$ is the time from
+maximum radius to the disappearance of the normal region
+(figure~\ref{fig:collapse}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_collapse.png}
+\caption{Collapse time $t_{\rm coll} = t_{\rm life}-t_{\max}$ (left), divided by
+$R_{\max}^2$ (centre) and by $t_{\max}$ (right), against $\Delta E$, for all
+backgrounds. Walls $a = 1$, $T_{\rm pk} = 10\,T_c$. Gray lines: power laws
+(left), and the constant-diffusivity point source,
+equation~\eqref{eq:point-source} (centre and right).}
+\label{fig:collapse}
+\end{figure}
+
+\emph{Reference: point source.} For a point deposit with constant
+diffusivity $D_T$ in $n$ dimensions ($n = 3$ sphere, $2$ column), the
+temperature exceeds $T_c$ inside $R_{\rm n}^2 = 2nD_Tt\ln(t_{\rm life}/t)$.
+This gives $t_{\max} = t_{\rm life}/e$, $R_{\max}^2 = 2nD_Tt_{\rm life}/e$ and
+\begin{equation}
+  t_{\rm coll} = \frac{e-1}{2n}\,\frac{R_{\max}^2}{D_T},\qquad
+  \frac{t_{\rm coll}}{t_{\max}} = e-1 = 1.72 .
+  \label{eq:point-source}
+\end{equation}
+We take $D_T$ as the diffusivity at $T_c$ with wall scattering,
+$D_T = D_c\,\ell_{\rm eff}(T_c)/\ell_c$, which is $0.056\,\mu{\rm m}^2/$ns
+for $a = 1$ and $0.074\,\mu{\rm m}^2/$ns for $a = 2$.
+
+\emph{Results.} The collapse time scales with $R_{\max}^2$ over the whole
+energy range, as in equation~\eqref{eq:point-source}, with only a slightly
+larger coefficient:
+\begin{equation}
+  t_{\rm coll} \simeq \gamma\,\frac{R_{\max}^2}{D_T},
+  \label{eq:tcoll}
+\end{equation}
+with $\gamma$ in table~\ref{tab:collapse}. The point-source values
+$(e-1)/2n$ are $0.29$ (sphere) and $0.43$ (column). Combined with
+$R_{\max}\simeq\xi R_E$ (section~\ref{sec:formula}),
+\begin{equation}
+  t_{\rm coll} \simeq K\left(\frac{\Delta E}{1\,{\rm keV}}\,\frac{1}{\Delta q}\right)^{2/n},
+  \label{eq:tcoll-E}
+\end{equation}
+that is, $t_{\rm coll}\propto\Delta E^{2/3}$ for the sphere and
+$\propto\Delta E$ for the column. The local exponents at $1\,$keV are
+$0.57$--$0.68$ and $0.89$--$1.02$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{ll ccc ccc}
+\toprule
+ & & \multicolumn{3}{c}{eq.~\eqref{eq:tcoll}, from $R_{\max}$} & \multicolumn{2}{c}{eq.~\eqref{eq:tcoll-E}, from $\Delta E$} \\
+geometry & background & $\gamma$ & $\gamma/D_T$ [ns/$\mu$m$^2$] & accuracy & $K$ [ns] & accuracy\\
+\midrule
+sphere & Fermi liquid & 0.35 & 6.3 & $\pm15\%$ & 18 & $\pm10\%$\\
+       & superfluid   & 0.44 & 7.9 & $\pm15\%$ & 31 & $\pm20\%$\\
+column & Fermi liquid & 0.49 & 8.7 & $\pm10\%$ & 11 & $\pm10\%$\\
+       & superfluid   & 0.59 & 10.5 & $\pm10\%$ & 20 & $\pm20\%$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the collapse-time formulas~\eqref{eq:tcoll} and
+\eqref{eq:tcoll-E}, fitted to all runs with $T_{\rm bg} = 0.7$--$0.9\,T_c$
+from $100\,$eV to $10\,$keV. Walls $a = 1$, $T_{\rm pk} = 10\,T_c$.
+``Superfluid'' covers both GL strong coupling and BCS. $\Delta q$ is given in
+table~\ref{tab:formula}. The prefactor for each case separately, fitted at
+$10\,$keV, is in \texttt{fld\_d68\_collapse.txt}.}
+\label{tab:collapse}
+\end{table}
+
+\begin{itemize}
+  \item \emph{Collapse is diffusion near $T_c$.} The collapse takes about the
+        time for heat to diffuse across the maximum radius at $T_c$.
+        For the Fermi liquid, $\gamma$ is $22\%$ (sphere) and $14\%$ (column)
+        above the point-source value. Most of the scatter
+        in $\gamma$ is a weak dependence on the background: it is about
+        $20\%$ larger at $T_{\rm bg} = 0.7\,T_c$ than at $0.9\,T_c$.
+  \item \emph{Walls.} With $a = 2$, $D_T$ is $1.3$ times larger. The
+        collapse is faster by nearly the same factor, and $\gamma$ changes by
+        less than $10\%$.
+  \item \emph{Superfluid background.} $\gamma$ is about $25\%$ larger: the
+        collapse is slower for a given $R_{\max}$. Presumably the larger heat
+        capacity just below $T_c$ lowers the effective diffusivity of the
+        surrounding superfluid. In absolute terms the superfluid shortens
+        $t_{\rm coll}$ by less than it shortens $R_{\max}^2$.
+  \item \emph{Growth against collapse.} The growth time does not follow the
+        point source: $t_{\rm coll}/t_{\max}$ rises from $0.1$--$0.35$ at
+        $10\,$eV to $0.9$--$1.3$ at $10\,$keV, still below $e-1$. A hot core
+        cools slowly, because the Fermi-liquid diffusivity falls as $T^{-2}$,
+        and this lengthens $t_{\max}$. At low energy the deposit is not
+        small compared with $R_{\max}$.
+  \item \emph{Peak temperature.} With $T_{\rm pk} = 30\,T_c$, $\gamma$ is
+        unchanged for the column and at most $12\%$ larger for the sphere,
+        which roughly offsets the sphere's smaller $R_{\max}$. The longer
+        lifetimes at $30\,T_c$ (section~\ref{sec:tpeak}) come almost
+        entirely from $t_{\max}$. Of the three times, the collapse time
+        depends least on the unknown shape of the deposit.
+  \item \emph{Validity.} Below $100\,$eV, equation~\eqref{eq:tcoll}
+        underestimates $t_{\rm coll}$ by up to $20$--$30\%$, and
+        equation~\eqref{eq:tcoll-E} is off by up to $50\%$. Below about
+        $1\,$keV, $R_{\max}$ is smaller than the effective mean free path
+        ($3.3\,\mu$m at $T_c$), so the $R_{\max}^2$ scaling there is a
+        property of flux-limited diffusion, not necessarily of kinetic
+        transport.
+  \item \emph{Numerical accuracy.} The collapse time is a difference of two
+        output times. Repeating five cases with $3000$ output times changed
+        $t_{\rm coll}$ by at most $3\%$, including at $10\,$eV, where it is
+        only a tenth of $t_{\max}$.
+\end{itemize}
+
+\subsection{Comparison with pure diffusion}
+\label{sec:fld-diff}
+
+Each scan also solves the pure-diffusion equation, $\lambda = 1/3$, with the
+same walls and equation of state, so the effect of flux limiting can be read
+off directly. Table~\ref{tab:fld-diff} gives the ratios FLD/diffusion of
+$R_{\max}$, $t_{\max}$ and the collapse time $t_{\rm coll} = t_{\rm
+life}-t_{\max}$ at three background temperatures, and
+figure~\ref{fig:fld-diff} shows them against $\Delta E$. The scans at $T_{\rm bg} =
+0.8$, $0.85$, $0.95$ and $0.97\,T_c$ lie between these rows and are included
+in the ranges quoted below.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ll cccc cccc cccc}
+\toprule
+ & & \multicolumn{4}{c}{$R_{\max}$} & \multicolumn{4}{c}{$t_{\max}$}
+   & \multicolumn{4}{c}{$t_{\rm coll}$}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-14}
+ & $T_{\rm bg}$ & $10\,$eV & $0.1$ & $1$ & $10\,$keV
+   & $10\,$eV & $0.1$ & $1$ & $10\,$keV
+   & $10\,$eV & $0.1$ & $1$ & $10\,$keV\\
+\midrule
+sphere FL & 0.7 & 1.09 & 1.02 & 1.00 & 1.00 & 4.51 & 2.22 & 1.36 & 1.10 & 1.40 & 1.16 & 1.05 & 1.00 \\
+          & 0.9 & 0.89 & 0.96 & 0.99 & 1.00 & 2.85 & 1.61 & 1.17 & 1.05 & 0.89 & 0.96 & 0.97 & 0.99 \\
+          & 0.99 & 0.99 & 1.00 & 1.00 & 1.00 & 1.40 & 1.13 & 1.03 & 1.02 & 0.98 & 0.99 & 1.01 & 0.99 \\
+sphere SF & 0.7 & 1.20 & 1.13 & 1.03 & 1.00 & 5.95 & 2.63 & 1.49 & 1.15 & 1.27 & 1.32 & 1.09 & 0.99 \\
+          & 0.9 & 0.93 & 0.97 & 0.99 & 1.00 & 3.32 & 1.79 & 1.22 & 1.06 & 0.95 & 0.96 & 0.99 & 0.98 \\
+          & 0.99 & 0.99 & 1.00 & 1.00 & 1.00 & 1.54 & 1.17 & 1.05 & 1.00 & 0.97 & 1.00 & 1.00 & 1.00 \\
+\midrule
+column FL & 0.7 & 1.13 & 1.02 & 0.99 & 1.00 & 11.1 & 3.43 & 1.45 & 1.05 & 1.69 & 1.19 & 1.02 & 1.00 \\
+          & 0.9 & 0.80 & 0.96 & 1.00 & 1.00 & 5.03 & 1.87 & 1.14 & 1.01 & 0.73 & 0.93 & 0.99 & 1.00 \\
+          & 0.99 & 0.99 & 1.00 & 1.00 & 1.00 & 1.37 & 1.09 & 1.02 & 1.00 & 0.98 & 1.00 & 1.00 & 1.00 \\
+column SF & 0.7 & 1.18 & 1.14 & 1.04 & 1.00 & 17.2 & 5.12 & 1.77 & 1.11 & 1.46 & 1.42 & 1.14 & 1.02 \\
+          & 0.9 & 0.87 & 0.96 & 1.00 & 1.00 & 7.54 & 2.52 & 1.26 & 1.03 & 0.92 & 0.96 & 1.00 & 1.00 \\
+          & 0.99 & 0.99 & 1.00 & 1.00 & 1.00 & 1.66 & 1.14 & 1.03 & 1.01 & 0.98 & 1.00 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Ratios FLD / pure diffusion ($\lambda = 1/3$) in the $6.8\,\mu$m
+slab, walls $a = 1$, $T_{\rm pk} = 10\,T_c$, at $\Delta E = 10\,$eV to
+$10\,$keV. FL: Fermi-liquid background; SF: superfluid (GL strong coupling).
+$t_{\rm coll} = t_{\rm life}-t_{\max}$.}
+\label{tab:fld-diff}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fld_d68_fld_vs_diff.png}
+\caption{Ratios FLD / pure diffusion of $R_{\max}$ (left), $t_{\max}$
+(centre, logarithmic scale) and $t_{\rm coll}$ (right) against $\Delta E$,
+for the sphere (top) and the column (bottom) in the $6.8\,\mu$m slab, walls
+$a = 1$. Colour: $T_{\rm bg}$; solid: Fermi liquid; dashed: superfluid (GL
+strong coupling). Grey band: $\pm3\%$. The steps in $t_{\rm coll}$ at low
+energy reflect the output-time resolution (section~\ref{sec:collapse}).}
+\label{fig:fld-diff}
+\end{figure}
+
+\begin{itemize}
+  \item \emph{Maximum radius.} At $1$ and $10\,$keV the two agree to within
+        $1\%$, except for the superfluid at $T_{\rm bg} = 0.7\,T_c$
+        ($3$--$4\%$). At $100\,$eV they agree to within $6\%$, again except
+        for the superfluid at $0.7\,T_c$ ($13$--$14\%$). At $10\,$eV the
+        ratio is $0.80$--$1.20$. FLD gives the larger radius at $0.7\,T_c$
+        (and for the superfluid at $0.8\,T_c$), and a radius no larger than
+        diffusion for $T_{\rm bg}\ge0.85\,T_c$.
+  \item \emph{Time of maximum.} Flux limiting mainly delays the expansion.
+        The FLD $t_{\max}$ is $1.00$--$1.15$ times the diffusive value at
+        $10\,$keV, $1.02$--$1.77$ at $1\,$keV, and up to $17$ at $10\,$eV.
+        The ratio is largest for the column, for the superfluid and at low
+        $T_{\rm bg}$. The early expansion is also the phase that depends on
+        the peak temperature of the deposit (section~\ref{sec:tpeak}).
+  \item \emph{Collapse time.} At $1$ and $10\,$keV the collapse is diffusive:
+        the two agree to within $3\%$, except for the superfluid at
+        $0.7\,T_c$ ($9\%$ sphere, $14\%$ column). This supports
+        $t_{\rm coll}\simeq\gamma R_{\max}^2/D_T$
+        (section~\ref{sec:collapse}). At $100\,$eV the ratio is
+        $0.92$--$1.42$, and at $10\,$eV $0.73$--$1.69$.
+  \item \emph{Lifetime.} As the sum of the two, $t_{\rm life}$ is
+        $1.00$--$1.06$ times the diffusive value at $10\,$keV, $1.01$--$1.45$
+        at $1\,$keV and $1.13$--$9.2$ at $10\,$eV. Most of the difference is
+        in $t_{\max}$.
+  \item \emph{Superfluid against Fermi liquid.} Flux limiting matters more
+        with the superfluid background, most at $0.7\,T_c$. Pure diffusion
+        would therefore give a superfluid/Fermi-liquid ratio of $R_{\max}$
+        about $3$--$5\%$ smaller at $1\,$keV and $0.7\,T_c$, and the same
+        ratio to within $1\%$ at $10\,$keV or for $T_{\rm bg}\ge0.8\,T_c$
+        above $1\,$keV.
+  \item \emph{Consequence.} The large-energy results, including the
+        $R_{\max}$ formula and the collapse time, are those of diffusion
+        with the Fermi-liquid conductivity. Below about $100\,$eV, and for
+        $t_{\max}$ at all energies below $10\,$keV, the results depend on how
+        the transport between the diffusive and ballistic regimes is
+        modelled. FLD is only an interpolation there, and it is also where
+        the quasiparticle-speed caveat (section~\ref{sec:caveats}) matters
+        most.
+\end{itemize}
+
+\section{Caveats}
+\label{sec:caveats}
+
+\begin{enumerate}
+  \item \emph{Equilibrium gap.} The gap is assumed to follow the temperature.
+        In time-dependent GL theory the gap relaxes at rate $|1-t|/\tau_0$,
+        with $\tau_0 = \pi\hbar/16k_BT_c = 0.99\,$ns. Growing it from thermal
+        fluctuations takes a few e-foldings, about $10\,$ns at $t = 0.7$ and
+        $35\,$ns at $t = 0.9$.
+        \begin{itemize}
+          \item On heating, the gap follows except within about
+                $(\tau_0/t_{\max})^{1/2}$ of $T_c$. This is $0.05\,T_c$ at
+                $10\,$keV and up to $0.3\,T_c$ at the lowest energies, where
+                $t_{\max}\sim10\,$ns.
+          \item On cooling, the gap forms late. A region cools through $T_c$
+                with the normal heat capacity, then orders and releases the
+                condensation energy, reheating towards $t_f$
+                (table~\ref{tab:eos}).
+        \end{itemize}
+        The present results therefore describe the growth of the normal
+        region better than its collapse. The collapse needs the coupled
+        time-dependent GL equation for the gap, which enters the energy
+        equation as a heat source $-\partial_t\epsilon$.
+  \item \emph{Conductivity.} The normal conductivity and mean free path are
+        used below $T_c$. In the superfluid only quasiparticles above the gap
+        carry heat. For a wall-limited mean free path the BCS ratio
+        $\kappa_s/\kappa_N$ is $0.74$--$0.95$ for $0.7<t<0.9$. This would lower
+        the diffusivity of the halo further and, by the argument of
+        section~\ref{sec:partition}, presumably reduce the effect on
+        $R_{\max}$ slightly further (not tested).
+  \item \emph{Quasiparticle speed.} FLD assumes that all quasiparticles
+        move with the Fermi velocity: it enters both the diffusivity
+        $v_F\ell_{\rm eff}/3$ and the free-streaming limit $|\mathbf F|\to v_Fq_N$.
+        Below $T_c$ this is not correct. Bogoliubov quasiparticles have group
+        velocity $v_F|\xi|/E$, with $E = (\xi^2+\Delta^2)^{1/2}$, which vanishes
+        at the gap edge, so the thermal quasiparticles of the superfluid move
+        more slowly than $v_F$. Table~\ref{tab:vgroup} gives thermal averages
+        for the weak-coupling BCS gap. The mean speed of the heat carriers
+        (weighted by their contribution to the heat capacity) is $0.85\,v_F$
+        at $t = 0.9$ and $0.64\,v_F$ at $t = 0.7$. In the diffusive regime the
+        reduced speed is what makes $\kappa_s/\kappa_N<1$ at fixed mean free
+        path, so it is the conductivity caveat above. In the free-streaming
+        regime the maximum energy flux of the superfluid quasiparticle gas
+        is $0.78$ ($t = 0.9$) to $0.44$ ($t = 0.7$) of the normal value at the
+        same temperature. Both the diffusive and the free-streaming flux in
+        the superfluid are therefore overestimated, by up to $25\%$ and a
+        factor $2$ respectively over $0.7<t<1$. Within $5\%$ of $T_c$,
+        where the normal--superfluid boundary lies, the corrections are below
+        $2\%$ and $12\%$. Strong coupling enlarges the gap and the effect
+        slightly.
+        \begin{table}[h]
+        \centering
+        \small
+        \begin{tabular}{ccc cccc}
+        \toprule
+        $t$ & $\Delta/k_BT_c$ & $\Delta/k_BT$ & $\langle v_g\rangle_C/v_F$ &
+        $\langle v_g\rangle_E/v_F$ & $F^{\rm fs}_s/F^{\rm fs}_N$ & $\kappa_s/\kappa_N$\\
+        \midrule
+        0.99 & 0.31 & 0.31 & 0.99 & 0.94 & 0.97 & 1.00\\
+        0.95 & 0.67 & 0.71 & 0.92 & 0.82 & 0.88 & 0.98\\
+        0.90 & 0.93 & 1.03 & 0.85 & 0.74 & 0.78 & 0.95\\
+        0.80 & 1.26 & 1.57 & 0.74 & 0.63 & 0.60 & 0.86\\
+        0.70 & 1.46 & 2.09 & 0.64 & 0.55 & 0.44 & 0.74\\
+        \bottomrule
+        \end{tabular}
+        \caption{Thermal averages of the Bogoliubov group velocity for the
+        weak-coupling BCS gap. $\langle v_g\rangle_C$: weighted by
+        $E^2(-\partial f/\partial E)$ (heat-capacity weighting);
+        $\langle v_g\rangle_E$: weighted by $Ef(E)$ (energy weighting).
+        $F^{\rm fs}_s/F^{\rm fs}_N = \int|\xi|f(E)\,d\xi\big/\int|\xi|f(|\xi|)\,d\xi$:
+        free-streaming energy flux, superfluid over normal at the same $T$.
+        $\kappa_s/\kappa_N$: conductivity ratio at fixed mean free path.
+        From \texttt{fld\_vgroup.py}.}
+        \label{tab:vgroup}
+        \end{table}
+  \item \emph{GL far from $T_c$.} GL overestimates the condensation energy at
+        $T_{\rm bg} = 0.7\,T_c$: the cost of heating to $T_c$ is $2.5$ times the
+        Fermi-liquid value, against $2.1$ for BCS. Weak-coupling BCS
+        underestimates the jump in $C_V$ at $5.5\,$bar ($1.43$, against about
+        $1.6$ with strong coupling). The truth probably lies between the GL
+        strong-coupling and BCS curves, which differ by at most $7\%$ in
+        $R_{\max}$ and $9\%$ in the times.
+  \item \emph{Fermi-liquid forms above $T_c$.} $C_V\propto T$ and
+        $\kappa\propto1/T$ are leading-order forms. Above a few $T_c$ the
+        measured values deviate from them; this mainly affects the hot core
+        and the early stages.
+  \item \emph{Near-ballistic regime and initial size.} FLD is only an
+        interpolation when the mean free path exceeds the size of the region,
+        as it does below $\sim100\,$eV, so results there are indicative. At
+        the lowest energies the initial normal radius is not small compared
+        with $R_{\max}$ (about half of it for the sphere at $10\,$eV), so
+        $R_{\max}$ and $t_{\rm life}$ depend on the assumed size of the
+        deposit, which should be taken from the actual energy-deposition
+        process. The peak temperature $T_{\rm pk}$, which sets that size,
+        changes the times by $5$--$30\%$ (section~\ref{sec:tpeak}).
+\end{enumerate}
+
+\section{Summary}
+
+\begin{itemize}
+  \item Giving the background the equilibrium energy density of $^3$He-B makes
+        the normal region $4$--$17\%$ smaller for a point deposit and
+        $14$--$27\%$ smaller for a column in the $6.8\,\mu$m slab, over
+        $10\,$eV--$10\,$keV and $T_{\rm bg} = 0.7$--$0.9\,T_c$.
+  \item Lifetimes are shortened by up to $\sim15\%$ (sphere) and $\sim30\%$
+        (column) in the keV range, and are essentially unchanged below
+        $100\,$eV, where the edge free-streams.
+  \item The reduction is about half to two thirds of what the $2.1$--$2.6$
+        times larger cost of heating the background would suggest. The lower
+        diffusivity of the superfluid keeps the heat near the normal region:
+        the halo is half to two thirds as wide, and the normal region keeps a
+        larger share of the energy.
+  \item GL and BCS agree to within $7\%$ in $R_{\max}$. The model choice is a
+        secondary uncertainty compared with including the superfluid at all.
+  \item To within $10\%$ above $100\,$eV, $R_{\max}\simeq\xi R_E$, where
+        $R_E$ is the radius of the region the deposit could heat to $T_c$,
+        with $\xi\simeq0.59$ (Fermi liquid) or $0.69$ (superfluid); that is,
+        $R_{\max}\propto(\Delta E/\Delta u)^{1/3}$ (sphere) or
+        $(\Delta E/\Delta u)^{1/2}$ (column), with coefficients in
+        table~\ref{tab:formula}.
+  \item The collapse time $t_{\rm life}-t_{\max}$ is close to the diffusion
+        time across $R_{\max}$ at $T_c$: $t_{\rm coll}\simeq\gamma
+        R_{\max}^2/D_T$, with $\gamma\simeq0.35$--$0.59$
+        (table~\ref{tab:collapse}). So $t_{\rm coll}\propto\Delta E^{2/3}$
+        (sphere) or $\propto\Delta E$ (column). It is insensitive to the
+        peak temperature of the deposit.
+  \item Raising the peak temperature of the deposit from $10$ to $30\,T_c$
+        leaves the column's $R_{\max}$ unchanged and shrinks the sphere's by at
+        most $7\%$. It lengthens the times by $5$--$60\%$, but leaves the
+        superfluid--Fermi-liquid comparison essentially unchanged.
+  \item Flux limiting matters mainly for the time of maximum. Above $1\,$keV,
+        FLD and pure diffusion give the same $R_{\max}$ to within $1\%$ and
+        the same collapse time to within $3\%$ (superfluid at $0.7\,T_c$:
+        $4\%$ and $14\%$), but the FLD $t_{\max}$ is up to $1.8$ times longer
+        at $1\,$keV and much longer below (table~\ref{tab:fld-diff}).
+  \item Below $T_c$ the superfluid cools more slowly after the normal region
+        has disappeared, which will matter for the quench rate.
+  \item Next step: the delayed formation of the gap (time-dependent GL),
+        which affects the collapse and the return of the superfluid.
+\end{itemize}
+
+\section*{Files}
+
+All in \texttt{fld\_hotspot/}.
+\begin{itemize}
+  \item \texttt{superfluid\_eos.py}: equations of state (\texttt{normal},
+        \texttt{gl\_wc}, \texttt{gl\_sc}, \texttt{bcs}); run it to print
+        table~\ref{tab:eos}. \texttt{fld\_sf\_eos\_plot.py}: figure~\ref{fig:eos}.
+  \item \texttt{fld\_hotspot.py}: FLD solver, \texttt{EOS} switch;
+        \texttt{fld\_rmax\_scan.py} (sphere), \texttt{fld\_slab\_scan.py}
+        (column): scans in energy, with options \texttt{--wall} and
+        \texttt{--eos}.
+  \item \texttt{run\_sf\_scans.sh}: all scans; \texttt{fld\_d68\_sf\_compare.py}:
+        tables~\ref{tab:abs}, \ref{tab:ratio}, figures~\ref{fig:ratio}, \ref{fig:rmax};
+        \texttt{fld\_d68\_sf\_profiles.py}: figures~\ref{fig:Rt}--\ref{fig:Tcol},
+        table~\ref{tab:partition}.
+  \item \texttt{run\_sf\_scans\_tp30.sh}: scans with $T_{\rm pk} = 30\,T_c$;
+        \texttt{fld\_d68\_tpeak\_compare.py}: table~\ref{tab:tpeak},
+        figure~\ref{fig:tpeak}; \texttt{fld\_d68\_tpeak\_Rt.py}: figures~\ref{fig:tpeak-Rt} and \ref{fig:tpeak-Rt-col};
+        \texttt{fld\_vgroup.py}: table~\ref{tab:vgroup};
+        \texttt{run\_tbg\_hi\_scans.sh}: scans at $T_{\rm bg} = 0.85$--$0.99$;
+        \texttt{fld\_d68\_rmax\_fit.py}: table~\ref{tab:rmax-t},
+        figures~\ref{fig:rmax-t-R} and~\ref{fig:rmax-t}; \texttt{fld\_d68\_rmax\_vs\_t.py}:
+        figure~\ref{fig:rmax-vs-t}; \texttt{fld\_d68\_rmax\_formula.py}:
+        table~\ref{tab:formula}; \texttt{fld\_d68\_collapse.py}:
+        table~\ref{tab:collapse}, figure~\ref{fig:collapse};
+        \texttt{fld\_d68\_fld\_vs\_diff.py}: table~\ref{tab:fld-diff},
+        figure~\ref{fig:fld-diff}.
+\end{itemize}
+
+\end{document}

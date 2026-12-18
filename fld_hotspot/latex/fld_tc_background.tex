@@ -1,0 +1,678 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+
+\title{Temperature Backgrounds near $T_c$ for Order-Parameter Simulations\\
+of Hot Spots in Superfluid $^3$He}
+\date{}
+
+\graphicspath{{figures/}}
+\begin{document}
+\maketitle
+\sloppy
+
+\section{Purpose and summary}
+
+This note provides the temperature field $T(r,t)$ of a hot spot in a
+$6.8\,\mu$m slab of $^3$He-B at $5.5\,$bar, from the time the normal region
+reaches its maximum radius, $t_{\max}$, until it disappears, $t_{\rm life}$.
+It is meant as a prescribed background for time-dependent Ginzburg--Landau
+(TDGL) simulations of the order parameter. Only the region near $T_c$
+matters for that purpose. The hot core is not modelled accurately.
+
+Two backgrounds are given, which differ in how the condensation energy enters
+the heat equation:
+\begin{itemize}
+  \item \emph{Fermi liquid} (FL): the liquid has the normal-state heat
+        capacity at all temperatures. No condensation energy is released.
+        This is the consistent background when the TDGL simulation supplies
+        the condensation energy itself.
+  \item \emph{Superfluid} (SF): the equilibrium energy density of $^3$He-B
+        below $T_c$, in strong-coupling GL theory. The gap follows the
+        temperature, and the condensation energy is absorbed or released as
+        soon as $T$ crosses $T_c$. This background already contains the
+        condensation energy.
+\end{itemize}
+
+For each, the field is given in two forms:
+\begin{enumerate}
+  \item a spreading Gaussian with three parameters (section~\ref{sec:model});
+  \item the simulated profiles, tabulated at 65 times from $t_{\max}$ to
+        $t_{\rm life}$, with an interpolating routine
+        (section~\ref{sec:use}).
+\end{enumerate}
+
+The main results are as follows.
+\begin{itemize}
+  \item \emph{FL background.} The Gaussian reproduces the field near $T_c$:
+        $T$ to within $0.01$--$0.06\,T_c$ for $T\le1.2\,T_c$, the gradient
+        at $T_c$ to within $10$--$20\%$, and the cooling rate at $T_c$ to
+        within $20$--$40\%$ ($60\%$ for the sphere at $T_{\rm bg} = 0.7$). The quench
+        is nearly uniform: every point crosses $T_c$ at about the same rate.
+  \item \emph{SF background.} The normal region is $7$--$17\%$ (sphere) or
+        $17$--$27\%$ (column) smaller and
+        disappears sooner. At $t_{\max}$ the gradient at $T_c$ is
+        $1.5$--$2.4$ times steeper than for the FL background. As the region
+        shrinks its interior flattens to just above $T_c$. The cooling rate at
+        $T_c$ then falls towards the centre: at $0.3R_{\max}$ it is only
+        $0.33$--$0.51$ of its value at $0.8R_{\max}$, whereas for the FL
+        background the ratio is $1.1$--$1.3$.
+  \item The Gaussian cannot represent this flattening. For the SF background
+        it gets $T$ and the position of the $T_c$ contour right. In the
+        second half of the collapse, however, it overestimates the gradient
+        at $T_c$ by up to a factor $2$--$3$, and it misses the slow quench at
+        the centre. Use the tables where that matters.
+\end{itemize}
+
+\section{Physical model}
+\label{sec:physics}
+
+\subsection{Heat transport}
+
+Above $T_c$ the heat capacity and conductivity have the leading Fermi-liquid
+forms $C_N = C_{Vc}T/T_c$ and $\kappa = \kappa_cT_c/T$. Write $t = T/T_c$ and
+$q = u/(C_{Vc}T_c)$ for the energy density. In the normal phase
+$q_N = t^2/2$, the mean free path is $\ell = \ell_c/t^2$, and the
+diffusivity at $T_c$ is $D_c = v_F\ell_c/3$. At $5.5\,$bar,
+$T_c = 1.52\,$mK, $\ell_c = 6.49\,\mu$m, $v_F = 50.4\,$m/s,
+$D_c = 0.109\,\mu{\rm m}^2/$ns and $C_{Vc}T_c = 11.7\,{\rm eV}\,\mu{\rm m}^{-3}$.
+
+The faces of the slab scatter quasiparticles diffusely. This is included
+through $1/\ell_{\rm eff} = 1/\ell + 1/(a d)$ with $d = 6.8\,\mu$m and $a = 1$.
+At $T_c$ this halves the mean free path, giving the diffusivity
+\begin{equation}
+  D_T = D_c\,\frac{\ell_{\rm eff}(T_c)}{\ell_c} = 0.0558\,\mu{\rm m}^2/{\rm ns}.
+\end{equation}
+Energy is conserved, $\partial_tq = -\nabla\cdot\mathbf F$, with the
+Levermore--Pomraning flux-limited diffusion flux
+\begin{equation}
+  \mathbf F = -\lambda(R)\,v_F\ell_{\rm eff}\nabla q_N,\qquad
+  R = \frac{\ell_{\rm eff}|\nabla q_N|}{q_N},\qquad
+  \lambda = \frac1R\left(\coth R-\frac1R\right),
+\end{equation}
+which reduces to $-\kappa\nabla T$ when the mean free path is short and
+limits the flux to free streaming when it is long. The faces carry no heat.
+
+\subsection{The two backgrounds}
+
+The flux is always driven by the quasiparticle energy $q_N = t^2/2$, with the
+normal conductivity. The backgrounds differ in the equation of state $q(t)$
+below $T_c$:
+\begin{itemize}
+  \item FL: $q = t^2/2$ at all $t$;
+  \item SF: $q = t^2/2 - \epsilon(t)$, with the GL condensation energy
+        \begin{equation}
+          \epsilon(t) = r(t)(1-t)\left[1-\frac{b_{\rm wc}}{2b(t)}(1-t)\right],\qquad
+          r = \frac{20}{7\zeta(3)\,b},\quad b = \tfrac53 + b_{\rm sc}t,
+        \end{equation}
+        $b_{\rm wc} = 5/3$, and the Wiman--Sauls strong-coupling correction
+        $b_{\rm sc} = -0.169$ at $5.5\,$bar.
+\end{itemize}
+Just below $T_c$ the SF heat capacity is $C_s = 2.59\,C_N$. So in the
+superfluid the diffusivity $\kappa_N/C_s$ is $2.6$ times smaller than in the
+normal liquid at the same temperature. Heating the background from $T_{\rm bg}$
+to $T_c$ costs $2.5$ times more energy than in the Fermi liquid.
+
+\subsection{Geometry and initial condition}
+
+Two geometries bracket a real deposit:
+\begin{itemize}
+  \item \emph{sphere}: a point deposit inside the slab, with spherical
+        spreading; $r$ is the distance from the deposit. This applies while
+        the normal region stays inside the slab, $R_{\max}<d/2$;
+  \item \emph{column}: the energy is spread uniformly across the thickness
+        (a track crossing the slab), with cylindrical spreading in the
+        plane; $r$ is the distance from the axis.
+\end{itemize}
+The deposit is a Gaussian excess of energy density with peak temperature
+$10\,T_c$, on a uniform background at $T_{\rm bg} = 0.7$, $0.8$ or $0.9\,T_c$.
+Deposited energies are $\Delta E = 0.1$, $1$ and $10\,$keV. Time $t$ is
+measured from the deposit, and $t_{\max}$ and $t_{\rm life}$ are the times
+of maximum normal radius $R_{\max}$ and of disappearance. Below
+$\sim1\,$keV, $R_{\max}$ is smaller than $\ell_{\rm eff}(T_c) = 3.3\,\mu$m, and
+flux-limited diffusion is only an interpolation there.
+
+\subsection{Dependence on the peak temperature}
+\label{sec:tpk}
+
+The peak temperature of the deposit is not known. At fixed $\Delta E$, raising
+it from $10$ to $30\,T_c$ makes the deposit $2.1$ (sphere) or $3$ (column)
+times narrower. Figures~\ref{fig:tpk} and \ref{fig:tpk-col} show the normal radius against time
+measured from $t_{\max}$ for both peak temperatures. The hotter deposit takes
+longer to spread, so $t_{\max}$ comes later (by $8$--$120\,$ns for the sphere
+and $2$--$54\,$ns for the column, over $0.1$--$10\,$keV), but the collapse
+from $t_{\max}$ to $t_{\rm life}$ is almost unchanged. Over all the scanned cases
+($0.1$--$10\,$keV, $T_{\rm bg} = 0.7$--$0.9\,T_c$, both backgrounds) the
+ratios $T_{\rm pk}=30$ to $T_{\rm pk}=10$ are
+\begin{center}
+\begin{tabular}{l cc}
+\toprule
+ & $R_{\max}$ & $t_{\rm coll} = t_{\rm life}-t_{\max}$\\
+\midrule
+sphere & $0.93$--$0.98$ & $0.90$--$1.02$\\
+column & $1.00$ & $0.99$--$1.02$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the superfluid to Fermi-liquid ratios of $R_{\max}$ and $t_{\rm life}$
+change by at most $5\%$. The near-$T_c$ backgrounds after $t_{\max}$ are
+therefore insensitive to the peak temperature. The collapse-time ratios come
+from the scan tables, whose output times are resolved to about $3\%$; the
+better-resolved runs of figure~\ref{fig:tpk} give a $6$--$10\%$ shorter
+collapse for the sphere at $1\,$keV.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fld_d68_tpeak_Rt_sphere.png}
+\caption{Sphere: normal radius against $t-t_{\max}$ for peak temperatures $10\,T_c$
+(solid) and $30\,T_c$ (dashed), Fermi liquid (black) and superfluid (orange),
+$\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$. Circles mark $t_{\rm life}$.
+Dotted: the ordinary heat
+equation with the same $R_{\max}$ and collapse time as the $10\,T_c$ run,
+equation~\eqref{eq:heat-R} (section~\ref{sec:heat}), with its heat content
+$Q_h$, equation~\eqref{eq:heat-Q} with $C = C_{Vc}$.}
+\label{fig:tpk}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{fld_d68_tpeak_Rt_column.png}
+\caption{As figure~\ref{fig:tpk}, for the column. The curves for the two peak
+temperatures coincide after $t_{\max}$.}
+\label{fig:tpk-col}
+\end{figure}
+
+\section{The Gaussian model}
+\label{sec:model}
+
+\subsection{Form}
+
+Let $\phi(r,t) = (T^2-T_{\rm bg}^2)/2$ (temperatures in units of $T_c$), the
+local quasiparticle energy density above background, in units of
+$C_{Vc}T_c$. The model takes $\phi$ to be a spreading Gaussian,
+\begin{equation}
+  \phi(r,t) = \frac{\Phi}{(\pi w^2)^{n/2}}\,e^{-r^2/w^2},\qquad
+  \int\phi\,d^nr = \Phi,
+\end{equation}
+so that, for $t_{\max}\le t\le t_{\rm life}$,
+\begin{equation}
+  \boxed{\;T(r,t)^2 = T_{\rm bg}^2 + \frac{2\Phi}{(\pi w^2)^{n/2}}\,
+  e^{-r^2/w^2},\qquad w(t)^2 = 4D\,(t-t_0)\;}
+  \label{eq:model}
+\end{equation}
+with $n = 3$ for the sphere and $n = 2$ for the column. The field $\phi(r,t)$
+should not be confused with the constant $\Phi$, which is its spatial
+integral. The three parameters are:
+\begin{itemize}
+  \item $\Phi$: the effective energy, $\int\phi\,d^nr$, in
+        $T_c^2\,\mu{\rm m}^n$ (per unit thickness for the column), i.e.\
+        an energy in units of $C_{Vc}T_c$;
+  \item $D$: an effective diffusivity, in $\mu{\rm m}^2/$ns;
+  \item $t_0$: a virtual time origin, in ns.
+\end{itemize}
+This is a point source in $n$ dimensions with constant diffusivity, which has
+the right form for diffusion of $\phi$ when the diffusivity is uniform. The
+model is written in $\phi$ rather than in the total energy because $\phi$
+drives the heat flux for both equations of state. The total energy of the SF
+background has a kink at $T_c$, and the temperature does not.
+
+\subsection{Consequences near $T_c$}
+
+Write $\phi_c = (1-T_{\rm bg}^2)/2$ and $A(t) = \Phi/(\pi w^2)^{n/2}$, the
+central value of $\phi$. Equation~\eqref{eq:model} gives the following:
+\begin{align}
+  \text{radius of the }T_c\text{ contour:}\quad & R_{\rm n}^2 = w^2\ln\frac{A}{\phi_c},\\
+  \text{gradient at }T_c:\quad & \left|\frac{\partial T}{\partial r}\right|_{T_c}
+        = \frac{2R_{\rm n}\phi_c}{w^2},\\
+  \text{cooling rate at }T_c:\quad & -\left.\frac{\partial T}{\partial t}\right|_{T_c}
+        = \frac{4D\phi_c}{w^2}\left(\frac n2-\frac{R_{\rm n}^2}{w^2}\right),\\
+  \text{lifetime:}\quad & t_{\rm life} = t_0 + \frac{1}{4\pi D}\left(\frac{\Phi}{\phi_c}\right)^{2/n}.
+\end{align}
+The cooling rate is the one seen by a fixed point as the contour passes it.
+Its inverse defines the quench time at that point,
+$\tau_Q = T_c/(-\partial T/\partial t)$. The contour is largest, and the
+cooling rate there vanishes, when $R_{\rm n}^2 = nw^2/2$.
+
+\subsection{Fitting and parameters}
+
+The parameters were fitted by least squares to the simulated profiles at 65
+times from $t_{\max}$ to $t_{\rm life}$. Only points with $T\le1.2\,T_c$ and
+$r<3R_{\max}$ were used, so the hot core near $t_{\max}$ does not affect the
+fit. Tables~\ref{tab:fl} and \ref{tab:sf} list the parameters and the
+accuracy near $T_c$:
+\begin{itemize}
+  \item $\delta T$: the largest error in $T$ for $T\le1.2\,T_c$;
+  \item $g$ and $Q$: the ratios model/simulation of the gradient and of the
+        cooling rate at $T_c$, over $0.2\le s\le0.9$, where
+        $s = (t-t_{\max})/(t_{\rm life}-t_{\max})$ measures progress through
+        the collapse. Near $s = 0$ the cooling rate passes through zero and
+        the ratio is meaningless;
+  \item $\tau_Q$: the simulated quench time at mid-collapse, $s = 0.5$.
+\end{itemize}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc ccc ccc ccc c}
+\toprule
+ & $\Delta E$ & $T_{\rm bg}$ & $t_{\max}$ & $t_{\rm life}$ & $R_{\max}$ & $\Phi$ & $D$ & $t_0$ &
+ $\delta T$ & $g$ & $Q$ & $\tau_Q$ \\
+ & [keV] & [$T_c$] & [ns] & [ns] & [$\mu$m] & [$T_c^2\mu{\rm m}^n$] & [$\mu$m$^2$/ns] & [ns] &
+ [$T_c$] & mod/sim & mod/sim & [ns] \\
+\midrule
+sphere & 0.1 & 0.7 & 19.58 & 30.14 & 1.2 & 6.38 & 0.0421 & 14.51 & 0.038 & 0.81--1.04 & 0.70--1.12 & 45.2\\
+sphere & 0.1 & 0.8 & 21.01 & 32.39 & 1.32 & 6.47 & 0.0468 & 14.47 & 0.035 & 0.91--1.11 & 0.78--1.39 & 74.1\\
+sphere & 0.1 & 0.9 & 24.17 & 40.81 & 1.71 & 7.05 & 0.0540 & 14.98 & 0.020 & 1.02--1.08 & 0.95--1.25 & 211\\
+sphere & 1 & 0.7 & 55.97 & 99.69 & 2.53 & 66.8 & 0.0418 & 25.37 & 0.059 & 0.83--1.06 & 0.64--1.62 & 202\\
+sphere & 1 & 0.8 & 64.36 & 115.6 & 2.92 & 69.7 & 0.0488 & 32.13 & 0.041 & 0.94--1.08 & 0.80--1.36 & 343\\
+sphere & 1 & 0.9 & 82.59 & 161 & 3.79 & 74.3 & 0.0543 & 38.39 & 0.019 & 1.02--1.08 & 0.95--1.13 & 995\\
+sphere & 10 & 0.7 & 207.6 & 402.7 & 5.46 & 684 & 0.0422 & 58.67 & 0.061 & 0.84--1.04 & 0.64--1.69 & 929\\
+sphere & 10 & 0.8 & 248.4 & 490.2 & 6.35 & 712 & 0.0490 & 98.54 & 0.041 & 0.95--1.10 & 0.80--1.35 & 1.58e+03\\
+sphere & 10 & 0.9 & 338.4 & 715.9 & 8.24 & 753 & 0.0545 & 137.9 & 0.018 & 1.02--1.09 & 0.95--1.10 & 4.62e+03\\
+column & 0.1 & 0.7 & 12.9 & 17.67 & 0.708 & 1.08 & 0.0439 & 10.12 & 0.030 & 0.77--1.04 & 0.83--1.06 & 31.1\\
+column & 0.1 & 0.8 & 13.64 & 19.23 & 0.799 & 1.11 & 0.0524 & 9.976 & 0.020 & 0.90--0.98 & 0.90--1.33 & 57.7\\
+column & 0.1 & 0.9 & 16.13 & 26.88 & 1.16 & 1.19 & 0.0573 & 9.452 & 0.008 & 0.94--1.01 & 0.99--1.22 & 210\\
+column & 1 & 0.7 & 54.27 & 95.21 & 2.19 & 11.6 & 0.0531 & 28.05 & 0.032 & 0.91--0.96 & 0.85--1.23 & 285\\
+column & 1 & 0.8 & 64.75 & 123 & 2.67 & 11.8 & 0.0561 & 30.56 & 0.018 & 0.95--1.01 & 0.93--1.15 & 579\\
+column & 1 & 0.9 & 98.07 & 212.7 & 3.8 & 12.2 & 0.0571 & 33.53 & 0.006 & 0.96--1.02 & 0.99--1.07 & 2.13e+03\\
+column & 10 & 0.7 & 396.9 & 801.2 & 6.96 & 117 & 0.0541 & 134.7 & 0.035 & 0.91--0.96 & 0.85--1.21 & 2.81e+03\\
+column & 10 & 0.8 & 518.4 & 1107 & 8.51 & 119 & 0.0564 & 179.9 & 0.018 & 0.95--1.01 & 0.93--1.12 & 5.79e+03\\
+column & 10 & 0.9 & 873.2 & 2027 & 12.1 & 122 & 0.0571 & 230.9 & 0.006 & 0.96--1.02 & 0.99--1.05 & 2.14e+04\\
+\bottomrule
+\end{tabular}
+\caption{Fermi-liquid background: parameters of the Gaussian
+model~\eqref{eq:model} and its accuracy near $T_c$. $\Phi$ is in
+$T_c^2\,\mu{\rm m}^3$ for the sphere and $T_c^2\,\mu{\rm m}^2$ for the
+column.}
+\label{tab:fl}
+\end{table}
+
+\begin{table}[p]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc ccc ccc ccc c}
+\toprule
+ & $\Delta E$ & $T_{\rm bg}$ & $t_{\max}$ & $t_{\rm life}$ & $R_{\max}$ & $\Phi$ & $D$ & $t_0$ &
+ $\delta T$ & $g$ & $Q$ & $\tau_Q$ \\
+ & [keV] & [$T_c$] & [ns] & [ns] & [$\mu$m] & [$T_c^2\mu{\rm m}^n$] & [$\mu$m$^2$/ns] & [ns] &
+ [$T_c$] & mod/sim & mod/sim & [ns] \\
+\midrule
+sphere & 0.1 & 0.7 & 19.65 & 30.21 & 1.11 & 3.96 & 0.0354 & 16.26 & 0.143 & 0.77--2.68 & 0.36--2.27 & 47.3\\
+sphere & 0.1 & 0.8 & 20.17 & 31.35 & 1.16 & 3.77 & 0.0408 & 16.57 & 0.057 & 0.84--2.25 & 0.49--1.98 & 67.2\\
+sphere & 0.1 & 0.9 & 22.91 & 37.52 & 1.43 & 3.71 & 0.0469 & 17.34 & 0.011 & 1.04--2.21 & 0.86--2.95 & 196\\
+sphere & 1 & 0.7 & 51.97 & 93.99 & 2.2 & 36.2 & 0.0371 & 36.47 & 0.039 & 0.90--2.44 & 0.73--1.96 & 196\\
+sphere & 1 & 0.8 & 58.61 & 106.1 & 2.46 & 36.6 & 0.0423 & 40.56 & 0.027 & 0.99--2.47 & 0.83--2.44 & 311\\
+sphere & 1 & 0.9 & 72.77 & 141.6 & 3.15 & 38.5 & 0.0479 & 47.17 & 0.013 & 1.06--2.12 & 0.76--3.01 & 923\\
+sphere & 10 & 0.7 & 182.8 & 361.8 & 4.62 & 353 & 0.0373 & 102.6 & 0.043 & 0.93--2.39 & 1.03--1.91 & 881\\
+sphere & 10 & 0.8 & 220.2 & 430.6 & 5.31 & 366 & 0.0429 & 132 & 0.027 & 1.02--2.36 & 0.92--2.40 & 1.47e+03\\
+sphere & 10 & 0.9 & 291.7 & 613.2 & 6.83 & 389 & 0.0479 & 171.1 & 0.013 & 1.05--2.11 & 0.81--4.17 & 4.25e+03\\
+column & 0.1 & 0.7 & 13.55 & 17.34 & 0.584 & 0.522 & 0.0257 & 11.28 & 0.125 & 0.72--3.33 & 0.65--1.91 & 29.3\\
+column & 0.1 & 0.8 & 13.23 & 17.77 & 0.634 & 0.538 & 0.0371 & 11.45 & 0.071 & 0.68--2.16 & 0.42--2.05 & 41.2\\
+column & 0.1 & 0.9 & 14.34 & 21.59 & 0.847 & 0.548 & 0.0454 & 11.36 & 0.013 & 0.97--2.11 & 0.69--2.82 & 131\\
+column & 1 & 0.7 & 46.69 & 77.86 & 1.68 & 5.56 & 0.0399 & 35.6 & 0.066 & 0.90--2.15 & 0.36--2.14 & 194\\
+column & 1 & 0.8 & 52.84 & 93.09 & 1.97 & 5.56 & 0.0451 & 38.48 & 0.027 & 1.00--2.03 & 0.50--2.29 & 364\\
+column & 1 & 0.9 & 71.86 & 147.6 & 2.77 & 5.71 & 0.0478 & 45.35 & 0.017 & 0.98--2.15 & 0.49--2.62 & 1.36e+03\\
+column & 10 & 0.7 & 294.2 & 571.1 & 5.13 & 54.7 & 0.0425 & 176 & 0.027 & 0.98--2.05 & 0.68--1.95 & 1.82e+03\\
+column & 10 & 0.8 & 369.5 & 764.1 & 6.23 & 55.8 & 0.0458 & 224 & 0.026 & 1.03--2.00 & 0.53--2.01 & 3.58e+03\\
+column & 10 & 0.9 & 587.8 & 1349 & 8.8 & 57.4 & 0.0480 & 326.3 & 0.018 & 1.02--1.94 & 0.47--3.17 & 1.33e+04\\
+\bottomrule
+\end{tabular}
+\caption{Superfluid (GL strong-coupling) background: parameters of the
+Gaussian model~\eqref{eq:model} and its accuracy near $T_c$.}
+\label{tab:sf}
+\end{table}
+
+\paragraph{The parameters.}
+\begin{itemize}
+  \item For the FL background, $D\approx D_T$: $0.94$--$1.02\,D_T$ for the
+        column above $100\,$eV and for $T_{\rm bg} = 0.9$, and down to
+        $0.75\,D_T$ for the sphere at $T_{\rm bg} = 0.7$. $\Phi$ is
+        $0.75$--$0.97$ of the deposited energy, $\Delta E/(C_{Vc}T_c)$ (per
+        unit thickness for the column). In the FL $\phi$ is the energy above
+        background, so the shortfall is the energy still in the
+        non-Gaussian core and tail.
+  \item For the SF background, $\Phi$ is only $0.41$--$0.46$ of the
+        deposited energy: the rest has gone into the condensation energy of
+        the warmed superfluid. $D$ is $0.46$--$0.86\,D_T$, reflecting the lower
+        diffusivity of the superfluid.
+  \item $t_0$ lies between $0.25\,t_{\max}$ and $0.9\,t_{\max}$, so the
+        Gaussian is not the continuation of the early evolution. It only
+        describes the collapse.
+\end{itemize}
+
+\paragraph{Accuracy.}
+\begin{itemize}
+  \item FL: $\delta T = 0.006$--$0.06\,T_c$. The model/simulation ratio of the
+        gradient at $T_c$ is $0.9$--$1.1$, and down to $0.8$ at
+        $T_{\rm bg} = 0.7$. The ratio for the cooling rate is $0.8$--$1.4$, and
+        $0.64$--$1.7$ for the sphere at $T_{\rm bg} = 0.7$. The contour position
+        is right to within $2$--$11\%$ of $R_{\max}$ and the lifetime to
+        within $5\%$.
+  \item SF: $\delta T = 0.01$--$0.07\,T_c$ above $100\,$eV, up to $0.14\,T_c$
+        at $100\,$eV. The contour position is right to within $2$--$9\%$ of
+        $R_{\max}$ ($16\%$ for the column at $100\,$eV and $T_{\rm bg} = 0.7$),
+        and the lifetime to within $4\%$. But the gradient at $T_c$ is
+        overestimated by up to a factor $2$--$3$ late in the collapse, and the
+        cooling rate ranges from $0.4$ to $4$ times the simulated value
+        (section~\ref{sec:diff}).
+\end{itemize}
+A generalised Gaussian, $\exp[-(r/w)^\sigma]$, does not help: the fit returns
+$\sigma\approx2.0$, because the deviation appears late and only near the
+contour.
+
+\subsection{Comparison with the ordinary heat equation}
+\label{sec:heat}
+
+With constant heat capacity and constant diffusivity $D_h$, a point deposit
+gives a Gaussian excess temperature, and the $T_c$ contour follows
+\begin{equation}
+  R_{\rm n}^2 = 2nD_h\,t'\ln\frac{t_L}{t'},
+  \label{eq:heat-R}
+\end{equation}
+with $t'$ the time from the virtual point source and $t_L$ the lifetime. The
+contour is largest at $t' = t_L/e$, with $R_{\max}^2 = 2nD_ht_L/e$, and the
+collapse takes $t_{\rm coll} = (1-1/e)\,t_L$. In units of $R_{\max}$ and
+$t_L$ the curve, $R_{\rm n}/R_{\max} = [e\,x\ln(1/x)]^{1/2}$ with $x = t'/t_L$,
+is the same for the sphere and the column. Fixing $R_{\max}$ and
+$t_{\rm coll}$ to their simulated values fixes the two parameters:
+\begin{equation}
+  D_h = \frac{(e-1)\,R_{\max}^2}{2n\,t_{\rm coll}},\qquad
+  t_L = \frac{e}{e-1}\,t_{\rm coll}.
+\end{equation}
+The dotted curves in figures~\ref{fig:tpk} and \ref{fig:tpk-col} show the result for
+$\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$. From $t_{\max}$ to $t_{\rm life}$
+they follow the simulated curves to within $3\%$ of $R_{\max}$, except for the
+FL sphere in the last fifth of the collapse, where the simulated contour
+shrinks faster and the difference reaches $13\%$ of $R_{\max}$. Before $t_{\max}$ they do not:
+the virtual source is at $t_{\max}-t_L/e = 29$--$34\,$ns after the deposit,
+and the heat equation's contour grows much faster than the simulated one,
+which starts from a finite hot deposit.
+
+The Gaussian model~\eqref{eq:model} is the same solution written for
+$\phi$, and its $T_c$ contour obeys equation~\eqref{eq:heat-R} with
+$D_h\to D$ and $t'\to t-t_0$. The two diffusivities differ only because
+$D$ is fitted to the profiles near $T_c$, while $D_h$ is fixed by the contour
+alone. From tables~\ref{tab:fl} and \ref{tab:sf}:
+\begin{center}
+\begin{tabular}{l cc}
+\toprule
+ & $D_h/D$ & $D_h/D_T$\\
+\midrule
+FL & $0.93$--$1.04$ & $0.70$--$0.98$\\
+SF & $0.84$--$0.97$ & $0.59$--$0.78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The SF column at $100\,$eV and $T_{\rm bg} = 0.7$ is an exception
+($D_h/D = 1.5$); that is the case in which the Gaussian contour is off by
+$16\%$ of $R_{\max}$. Otherwise $D_h$ is up to $7\%$ (FL) and $16\%$ (SF)
+below $D$. The Gaussian's own contour peaks within $6\%$ of the simulated
+$R_{\max}$, but for the SF background its peak comes $0.1$--$0.16\,t_{\rm coll}$
+after $t_{\max}$, so a fit to the contour needs a shorter collapse
+and a smaller diffusivity. For the runs of figures~\ref{fig:tpk} and \ref{fig:tpk-col},
+$D_h = 0.046$ (FL) and $0.037\,\mu{\rm m}^2/$ns (SF) for the sphere, and $0.052$ and
+$0.041\,\mu{\rm m}^2/$ns for the column. The ratio SF/FL of $D_h$ is
+$0.77$--$0.86$ over all cases.
+
+\paragraph{Heat content.} In the heat-equation blob the excess temperature
+is $\theta = (Q_h/C)(4\pi D_ht')^{-n/2}e^{-r^2/4D_ht'}$, and the $T_c$
+contour vanishes when the central value falls to $\theta_c = T_c-T_{\rm bg}$.
+This gives $Q_h/C = \theta_c(4\pi D_ht_L)^{n/2}$, and with
+$D_ht_L = eR_{\max}^2/2n$,
+\begin{equation}
+  Q_h = C\,(T_c-T_{\rm bg})\left(\frac{2\pi e}{n}\right)^{n/2}R_{\max}^n .
+  \label{eq:heat-Q}
+\end{equation}
+The heat content of the matched solution is fixed by $R_{\max}$ alone; the
+collapse time only sets $D_h$. With $C = C_{Vc}$ and
+$C_{Vc}T_c = 11.7\,{\rm eV}\,\mu{\rm m}^{-3}$ (times the slab thickness $d$ for
+the column), it is, in keV:
+\begin{center}
+\begin{tabular}{cc cc cc}
+\toprule
+ & & \multicolumn{2}{c}{sphere} & \multicolumn{2}{c}{column}\\
+$\Delta E$ [keV] & $T_{\rm bg}$ [$T_c$] & FL & SF & FL & SF\\
+\midrule
+0.1 & 0.7 & 0.082 & 0.065 & 0.102 & 0.070\\
+    & 0.8 & 0.073 & 0.050 & 0.087 & 0.055\\
+    & 0.9 & 0.080 & 0.047 & 0.091 & 0.049\\
+1   & 0.7 & 0.77  & 0.51  & 0.98  & 0.58\\
+    & 0.8 & 0.79  & 0.47  & 0.97  & 0.53\\
+    & 0.9 & 0.87  & 0.50  & 0.98  & 0.52\\
+10  & 0.7 & 7.8   & 4.7   & 9.9   & 5.4\\
+    & 0.8 & 8.1   & 4.8   & 9.8   & 5.3\\
+    & 0.9 & 8.9   & 5.1   & 9.9   & 5.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the runs of figures~\ref{fig:tpk} and \ref{fig:tpk-col} these are $0.79$ and $0.47\,$keV
+for the sphere and $0.97$ and $0.53\,$keV for the column.
+In units of the deposit, and compared with the Gaussian model's $\Phi$
+(both as fractions of $E_{\rm dep} = \Delta E/(C_{Vc}T_c)$, per unit thickness
+for the column), with $C_{\rm eff}$ the constant heat capacity for which
+$Q_h = \Delta E$ and $\bar C = [q(T_c)-q(T_{\rm bg})]/(T_c-T_{\rm bg})$ the mean
+heat capacity of each equation of state between $T_{\rm bg}$ and $T_c$
+($(1+t_{\rm bg})/2$ for the FL; including the condensation energy for the SF):
+\begin{center}
+\begin{tabular}{l cccc}
+\toprule
+ & $\Phi/E_{\rm dep}$ & $Q_h/\Delta E$ ($C = C_{Vc}$) & $C_{\rm eff}/C_{Vc}$ & $\bar C/C_{Vc}$\\
+\midrule
+FL sphere & $0.75$--$0.88$ & $0.73$--$0.89$ & $1.12$--$1.37$ & $0.85$--$0.95$\\
+FL column & $0.86$--$0.97$ & $0.87$--$1.02$ & $0.98$--$1.15$ & $0.85$--$0.95$\\
+SF sphere & $0.41$--$0.46$ & $0.46$--$0.65$ & $1.53$--$2.15$ & $2.14$--$2.43$\\
+SF column & $0.42$--$0.46$ & $0.49$--$0.70$ & $1.44$--$2.05$ & $2.14$--$2.43$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The low ends of $C_{\rm eff}$ for the SF come from $100\,$eV at
+$T_{\rm bg} = 0.7$; above $100\,$eV it is $1.97$--$2.13$ (sphere) and
+$1.74$--$1.92$ (column).
+\begin{itemize}
+  \item With $C = C_{Vc}$, the heat equation accounts for all of the deposited
+        energy in the FL column above $100\,$eV ($0.97$--$0.99$), and for
+        $0.73$--$0.89$ of it in the FL sphere. In the FL, $C = \bar C$ gives
+        $\phi_c = \bar C\theta_c$, so $Q_h$ with $C = \bar C$ is the Gaussian
+        model's $\Phi$ evaluated with the simulated $R_{\max}$:
+        $Q_h/\Phi = (1+t_{\rm bg})/2\cdot(R_{\max}/R_{\max}^{\rm G})^n$, where
+        $R_{\max}^{\rm G}$ is the Gaussian model's peak radius.
+  \item $C_{\rm eff}>\bar C$ in the FL: the blob holds more energy than a
+        constant heat capacity $\bar C$ would put inside $R_{\max}$. The
+        excess is in the core above $T_c$, where $C = C_{Vc}T/T_c>C_{Vc}$, and
+        it is larger for the sphere, whose core is hotter at $t_{\max}$.
+  \item In the SF only about half the deposit appears as $Q_h$ with
+        $C = C_{Vc}$, matching $\Phi/E_{\rm dep}\approx0.44$. The rest has gone
+        into the condensation energy of the warmed superfluid outside the
+        contour. A constant-$C$ model of the SF blob therefore needs
+        $C_{\rm eff}\approx2C_{Vc}$, close to but below $\bar C = 2.1$--$2.4\,C_{Vc}$,
+        because inside the contour the heat capacity is the normal one.
+\end{itemize}
+
+\section{How the two backgrounds differ near $T_c$}
+\label{sec:diff}
+
+Figures~\ref{fig:prof} and \ref{fig:tc} compare the two backgrounds for
+$\Delta E = 1\,$keV and $T_{\rm bg} = 0.8\,T_c$. Figure~\ref{fig:quench}
+shows the cooling rate at the contour for all cases.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_tc_background_prof.png}
+\caption{Temperature profiles from $t_{\max}$ ($s = 0$) to near $t_{\rm life}$
+($s = 0.9$), $\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$. Thick faint lines:
+simulation. Thin lines: Gaussian model. Right: the two simulations compared
+at the same stage of the collapse, against $r/R_{\max}$.}
+\label{fig:prof}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_tc_background_tc.png}
+\caption{At the $T_c$ contour, against the stage of the collapse $s$:
+radius, temperature gradient, and cooling rate $-\partial T/\partial t$.
+$\Delta E = 1\,$keV, $T_{\rm bg} = 0.8\,T_c$. Black: FL background, orange: SF
+background; thick faint: simulation, thin: Gaussian model. The scatter in the
+simulated SF cooling rate comes from differentiating tabulated data.}
+\label{fig:tc}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{fld_tc_background_quench.png}
+\caption{Cooling rate at the $T_c$ contour against the contour radius, for
+all energies and background temperatures (line style). The collapse runs from
+right to left. Black: FL background, orange: SF background; thick faint:
+simulation, thin: Gaussian model.}
+\label{fig:quench}
+\end{figure}
+
+\paragraph{Size and duration.} With the SF background the normal region is
+$7$--$17\%$ (sphere) or $17$--$27\%$ (column) smaller, and the collapse is
+shorter. For $\Delta E = 1\,$keV and
+$T_{\rm bg} = 0.8\,T_c$ the column collapses in $40\,$ns against $58\,$ns.
+
+\paragraph{Gradient at $T_c$.} At $t_{\max}$ the SF profile is steeper at
+$T_c$ by a factor $1.5$--$2.4$ (up to $4$ for the column at $100\,$eV).
+Heat is carried into the superfluid by the same conductivity as in the normal
+liquid, but the superfluid needs $2.6$ times more heat per degree. The warm
+halo outside the contour is therefore narrower, and the temperature falls
+more steeply across it.
+
+\paragraph{Flattening of the normal region.} As the contour moves inwards,
+the SF profile inside it becomes flatter than a Gaussian: at $s = 0.85$ the
+interior is within $2\%$ of $T_c$ over most of the remaining radius
+(figure~\ref{fig:prof}, right). The superfluid just outside acts as a heat
+sink of low diffusivity, which throttles the loss of heat from the normal
+region. The normal interior, with its higher diffusivity, evens out its
+temperature in the meantime. The gradient at the contour falls faster than
+for a Gaussian: it is about two thirds of the model's value at
+$s\approx0.8$, and half at $s\approx0.9$ (figure~\ref{fig:tc}).
+
+\paragraph{Cooling rate at $T_c$.} This is the quantity that sets the quench
+in a Kibble--Zurek picture.
+\begin{itemize}
+  \item FL background: the cooling rate at the contour is nearly independent
+        of its radius over most of the collapse (figure~\ref{fig:quench}),
+        rising by $10$--$30\%$ between $0.8R_{\max}$ and $0.3R_{\max}$. Every
+        point inside $R_{\max}$ is quenched at about the same rate.
+  \item SF background: the rate is similar to or larger than the FL value
+        early in the collapse: at mid-collapse it is $1.0$--$1.1$ times the FL
+        value for the sphere and $1.1$--$1.6$ times for the column. It then falls
+        towards the centre: at $0.3R_{\max}$ it is $0.33$--$0.51$ of its value
+        at $0.8R_{\max}$. The centre of the hot spot is quenched two to three
+        times more slowly than its edge.
+  \item The quench times $\tau_Q$ at mid-collapse are long compared with the
+        GL time $\tau_0 = \pi\hbar/16k_BT_c = 0.99\,$ns:
+        $30$--$200\,$ns at $100\,$eV, $0.2$--$2\,\mu$s at $1\,$keV and
+        $0.9$--$21\,\mu$s at $10\,$keV (tables~\ref{tab:fl}, \ref{tab:sf}).
+\end{itemize}
+
+\paragraph{What the Gaussian misses.} For the FL background, nothing of
+importance near $T_c$. For the SF background it describes the position of
+the contour and the temperature well, but it keeps a Gaussian top. It
+therefore overestimates the gradient late in the collapse, and it gives an
+almost radius-independent cooling rate, missing the slow quench at the
+centre. A TDGL run with the Gaussian SF background will see a quench at the
+centre that is too fast by a factor $2$--$3$. A comparison between the two
+backgrounds that is sensitive to the central quench rate should therefore use
+the tabulated SF field.
+
+\section{Using the backgrounds}
+\label{sec:use}
+
+The module \texttt{tc\_background.py} provides both forms in physical units
+($r$ in $\mu$m, $t$ in ns from the deposit, $T$ in units of $T_c$):
+\begin{verbatim}
+import tc_background as tb
+# geometry, Delta E [keV], T_bg [T_c], background "fl" or "sf"
+c = tb.case("column", 1.0, 0.8, "sf")
+c["t_max"], c["t_life"], c["R_max"], c["Phi"], c["D"], c["t0"]
+T = tb.T_gauss(c, r, t)       # Gaussian model, numpy broadcasting
+T = tb.T_table(c, r, t)       # simulated profiles, interpolated
+tb.R_out(c, t), tb.grad_Tc(c, t)  # Gaussian: T_c contour, gradient
+tb.quench_rate(c, t)          # Gaussian: -dT/dt at T_c
+tb.cases()                    # all 36 cases
+\end{verbatim}
+\texttt{T\_table} interpolates linearly between the 65 stored times and the
+radial grid (spacing $0.002$--$0.6\,\mu$m, depending on the case), clamps $t$ to
+$[t_{\max},t_{\rm life}]$, and returns $T_{\rm bg}$ beyond the stored range of
+$r$ (four times $R_{\max}$ plus $6.5\,\mu$m).
+
+Points to watch:
+\begin{itemize}
+  \item \emph{Consistency with TDGL.} The SF background already releases the
+        equilibrium condensation energy as $T$ falls through $T_c$. A TDGL
+        simulation run on it should not add its own latent-heat feedback, or
+        the energy is counted twice. The FL background contains no
+        condensation energy. If the TDGL simulation feeds the condensation
+        energy back into the temperature, the FL background is the starting
+        point.
+  \item \emph{Range of validity.} Both forms cover $t_{\max}\le t\le t_{\rm life}$
+        only. Before $t_{\max}$ the core is far from Gaussian. After
+        $t_{\rm life}$ the background is entirely below $T_c$, and the tables
+        stop. The Gaussian can still be used there as a smooth continuation,
+        but it has not been checked against the simulation.
+  \item \emph{Sphere and slab.} The sphere is self-consistent only while
+        $R_{\max}<d/2 = 3.4\,\mu$m, that is up to about $1\,$keV. For
+        $10\,$keV it is a bound, not a description.
+  \item \emph{Low energies.} At $100\,$eV, $R_{\max}<1.7\,\mu$m is well below
+        the mean free path, and flux-limited diffusion is only an
+        interpolation between diffusion and free streaming.
+\end{itemize}
+
+\section{Caveats}
+
+\begin{itemize}
+  \item The transport model uses the leading Fermi-liquid forms of $C_V$ and
+        $\kappa$, and the normal conductivity below $T_c$. In the superfluid
+        only quasiparticles above the gap carry heat, which would lower the
+        diffusivity of the superfluid further.
+  \item FLD assumes that all quasiparticles move with $v_F$, in the
+        diffusivity $v_F\ell_{\rm eff}/3$ and in the free-streaming limit
+        $|\mathbf F|\to v_Fq_N$. Below $T_c$ this is not correct: Bogoliubov
+        quasiparticles have group velocity $v_F|\xi|/E$, which vanishes at the
+        gap edge. For the BCS gap the heat-capacity-weighted mean speed is
+        $0.92\,v_F$ at $t = 0.95$, $0.85\,v_F$ at $0.9$ and $0.64\,v_F$ at $0.7$.
+        In the diffusive regime this gives $\kappa_s/\kappa_N = 0.98$, $0.95$
+        and $0.74$ at fixed mean free path; the free-streaming energy flux is
+        reduced to $0.88$, $0.78$ and $0.44$ of the normal value. Heat
+        transport in the superfluid halo is therefore overestimated, most
+        far below $T_c$ and least at the $T_c$ contour itself.
+  \item The SF background assumes the gap follows $T$ instantaneously. With
+        $\tau_Q\gg\tau_0$ this is reasonable as the contour passes, but gap
+        formation from fluctuations takes several $\tau_0/|1-t|$, about
+        $10$--$35\,$ns at $t = 0.7$--$0.9$, comparable with the collapse
+        times at $100\,$eV.
+  \item The peak temperature of the deposit ($10\,T_c$) and the wall
+        parameter ($a = 1$) are uncertain. A peak of $30\,T_c$ changes
+        $t_{\max}$ and $t_{\rm life}$ by $5$--$30\%$ but the collapse time by
+        at most about $10\%$ (section~\ref{sec:tpk}), and $a = 2$ raises $D_T$ by a factor $1.3$.
+\end{itemize}
+
+\section*{Files}
+
+All in \texttt{fld\_hotspot/}.
+\begin{itemize}
+  \item \texttt{tc\_background.py}, \texttt{tc\_background\_data.npz}: the
+        backgrounds for TDGL simulations (section~\ref{sec:use}).
+  \item \texttt{fld\_d68\_profile\_runs.py --late --nlate 65}: the
+        simulations, written to \texttt{fld\_d68\_profile\_late65.npz}.
+  \item \texttt{fld\_d68\_late\_fit.py}: the fitting routine.
+        \texttt{fld\_tc\_background\_build.py}: fits, data file, tables
+        (\texttt{fld\_tc\_background\_params.txt}) and figures.
+  \item \texttt{fld\_tc\_heat\_eq\_compare.py}: the heat-equation diffusivity
+        and heat content (section~\ref{sec:heat});
+  \item \texttt{fld\_d68\_tpeak\_Rt.py}: the runs and figure for
+        section~\ref{sec:tpk} (\texttt{fld\_d68\_tpeak\_Rt\_slides.png}).
+  \item \texttt{superfluid\_eos.py}: the equations of state;
+        \texttt{fld\_hotspot.py}: the flux-limited diffusion solver.
+\end{itemize}
+
+\end{document}
